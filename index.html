@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#2563eb" />
+<title>最新計算機概論 第五版｜Ch06–Ch12 互動總複習手冊</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0ea5e9;
+    --success: #10b981;
+    --success-soft: #ecfdf5;
+    --warning: #f59e0b;
+    --warning-soft: #fffbeb;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+    --radius: 12px;
+    --sidebar-w: 268px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --border: #293548;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-light: #94a3b8;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.14);
+    --accent: #38bdf8;
+    --success: #34d399;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --warning: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, 0.14);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --code-bg: #090d16;
+    --code-text: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  code, pre, .mono {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  }
+  code {
+    background: var(--surface-2);
+    color: var(--primary);
+    padding: 0.12em 0.42em;
+    border-radius: 5px;
+    font-size: 0.88em;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin: 10px 0;
+  }
+
+  /* 側邊導覽欄 */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+    transition: transform 0.25s ease;
+  }
+  .sidebar-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 3px;
+  }
+  .progress-box {
+    margin-top: 12px;
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .nav-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .nav-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(37, 99, 235, 0.22);
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .nav-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nav-badge {
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .nav-item.done .nav-badge {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  /* 主內容區 */
+  .main-wrap {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(19, 28, 49, 0.88);
+  }
+  .menu-btn {
+    display: none;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 440px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 8px 92px 8px 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+  .search-count {
+    position: absolute;
+    right: 10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.74rem;
+    color: var(--text-light);
+  }
+  .search-results-pop {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0; right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    max-height: 340px;
+    overflow-y: auto;
+    z-index: 60;
+    display: none;
+  }
+  .search-results-pop.open { display: block; }
+  .search-hit {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 0.84rem;
+  }
+  .search-hit:last-child { border-bottom: none; }
+  .search-hit:hover { background: var(--primary-soft); }
+  .search-hit-ch {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); color: var(--text); }
+  .btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { opacity: 0.92; color: #fff; background: var(--primary); }
+
+  .content {
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 28px 64px;
+  }
+
+  /* 檢視切換或全部顯示 */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  body.show-all .view-panel { display: block; margin-bottom: 42px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 卡片與排版 */
+  .hero-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-title { font-size: 1.55rem; font-weight: 800; margin: 0 0 6px; }
+  .hero-desc { color: var(--text-muted); margin: 0; font-size: 0.95rem; }
+
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .ch-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .chapter-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .done-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .done-toggle.checked {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: var(--success);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 12px;
+  }
+  .card, .mini-card, pre { max-width: 100%; }
+  .mini-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 0.94rem; font-weight: 800; }
+  .mini-card p, .mini-card ul { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+  ul.clean { margin: 6px 0; padding-left: 20px; }
+  ul.clean li { margin-bottom: 4px; }
+
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 11px 14px;
+    border-radius: 0 9px 9px 0;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  .callout.warn {
+    border-left-color: var(--warning);
+    background: var(--warning-soft);
+  }
+  .callout.ok {
+    border-left-color: var(--success);
+    background: var(--success-soft);
+  }
+  .callout strong { color: var(--text); }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td { background: rgba(148, 163, 184, 0.04); }
+
+  /* 背誦挖空 */
+  .cloze {
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 1.5px dashed rgba(37, 99, 235, 0.45);
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: all 0.18s;
+  }
+  body.cloze-mode .cloze {
+    background: var(--text-muted);
+    color: transparent;
+    border-bottom: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  body.cloze-mode .cloze:hover,
+  body.cloze-mode .cloze.revealed {
+    background: var(--warning-soft);
+    color: var(--text);
+    border-bottom: 1.5px dashed var(--warning);
+  }
+
+  /* SVG 圖表容器 */
+  .diagram-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagram-box svg { max-width: 100%; height: auto; display: inline-block; background: #f8fafc; border-radius: 8px; padding: 4px; }
+  .diagram-cap { font-size: 0.78rem; color: var(--text-light); margin-top: 6px; }
+
+  /* 互動模擬器 */
+  .lab-box {
+    background: var(--surface-2);
+    border: 1.5px solid rgba(37, 99, 235, 0.25);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 14px 0;
+  }
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .lab-controls label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lab-controls input, .lab-controls select {
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.84rem;
+  }
+  .pill-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill-tab {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 0.86rem;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 8px;
+  }
+
+  /* 排序動畫區塊 */
+  .sort-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    height: 130px;
+    padding: 10px 0;
+  }
+  .sort-bar {
+    width: 46px;
+    border-radius: 8px 8px 4px 4px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+  }
+  .sort-bar.active { background: var(--warning); color: #0f172a; transform: translateY(-4px); }
+  .sort-bar.sorted { background: var(--success); }
+
+  /* 測驗題庫 */
+  .quiz-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .quiz-q { font-weight: 700; margin-bottom: 10px; font-size: 0.96rem; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+  .quiz-opt {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.89rem;
+    transition: all 0.14s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--text); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--text); }
+  .quiz-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    font-size: 0.85rem;
+    display: none;
+  }
+  .quiz-exp.show { display: block; }
+
+  /* 搜尋高亮 */
+  mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3px; }
+
+  /* 手機版遮罩與底部快捷列 */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 35;
+  }
+  .sidebar-backdrop.open { display: block; }
+  .mobile-bottom-bar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 32;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  [data-theme="dark"] .mobile-bottom-bar {
+    background: rgba(19, 28, 49, 0.94);
+  }
+  .m-bar-btn {
+    flex: 1;
+    min-height: 40px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 6px;
+  }
+  .m-bar-btn:disabled { opacity: 0.4; cursor: default; }
+  .m-bar-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* 響應式 */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.25); }
+    .main-wrap { margin-left: 0; }
+    .menu-btn { display: inline-flex; min-height: 38px; align-items: center; }
+    .topbar { padding: 8px 12px; gap: 8px; }
+    .search-box { min-width: 0; flex: 1; }
+    .search-box input { font-size: 16px; padding: 7px 62px 7px 32px; }
+    .toolbar-actions { width: 100%; margin-left: 0; gap: 6px; }
+    .toolbar-actions .btn { flex: 1; justify-content: center; padding: 6px 8px; font-size: 0.78rem; min-height: 36px; }
+    .print-only-hide { display: none; }
+    .content { padding: 14px 12px 86px; }
+    .card { padding: 14px 14px; }
+    .hero-card { padding: 18px 16px; }
+    .hero-title { font-size: 1.28rem; }
+    .chapter-header h1 { font-size: 1.32rem; }
+    .quiz-opt { min-height: 44px; padding: 10px 12px; font-size: 0.92rem; }
+    .pill-tab { min-height: 36px; padding: 6px 12px; }
+    .lab-controls input[type="text"] { max-width: 100%; width: 100% !important; }
+    .mobile-bottom-bar { display: flex; }
+  }
+  @media (max-width: 480px) {
+    .sort-bar { width: 38px; font-size: 0.88rem; }
+  }
+  /* 列印樣式 */
+  @media print {
+    .sidebar, .sidebar-backdrop, .mobile-bottom-bar, .topbar, .no-print, .lab-controls { display: none !important; }
+    .main-wrap { margin-left: 0 !important; }
+    .view-panel { display: block !important; page-break-after: always; }
+    #view-quiz, #view-overview { page-break-after: auto; }
+    body { background: #fff; color: #000; }
+    .card { box-shadow: none; break-inside: avoid; }
+    body.cloze-mode .cloze { background: none !important; color: #000 !important; border-bottom: 1px solid #333; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand-title">📘 計概 Ch06–12 總複習</div>
+    <div class="brand-sub">最新計算機概論 第五版 (GOTOP)</div>
+    <div class="progress-box">
+      <div class="progress-row">
+        <span>複習完成進度</span>
+        <span id="progressText">0 / 8</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+  <nav class="nav-list" id="navList">
+    <a class="nav-item active" data-view="overview"><span class="nav-left"><span class="nav-dot" style="background:#2563eb"></span>總覽與考前地圖</span><span class="nav-badge">導覽</span></a>
+    <a class="nav-item" data-view="ch06" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#0284c7"></span>Ch06 作業系統</span><span class="nav-badge">44頁</span></a>
+    <a class="nav-item" data-view="ch07" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#7c3aed"></span>Ch07 程式語言</span><span class="nav-badge">38頁</span></a>
+    <a class="nav-item" data-view="ch08" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#0d9488"></span>Ch08 網路通訊</span><span class="nav-badge">41頁</span></a>
+    <a class="nav-item" data-view="ch09" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#ea580c"></span>Ch09 網際網路</span><span class="nav-badge">37頁</span></a>
+    <a class="nav-item" data-view="ch10" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#dc2626"></span>Ch10 資訊安全</span><span class="nav-badge">25頁</span></a>
+    <a class="nav-item" data-view="ch11" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#d97706"></span>Ch11 電子商務</span><span class="nav-badge">19頁</span></a>
+    <a class="nav-item" data-view="ch12" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#4f46e5"></span>Ch12 演算法</span><span class="nav-badge">25頁</span></a>
+    <a class="nav-item" data-view="cheatsheet" data-track="1"><span class="nav-left"><span class="nav-dot" style="background:#10b981"></span>跨章易混淆速查</span><span class="nav-badge">精華</span></a>
+    <a class="nav-item" data-view="quiz"><span class="nav-left"><span class="nav-dot" style="background:#ec4899"></span>實戰模擬測驗</span><span class="nav-badge">42題</span></a>
+  </nav>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="切換選單">☰</button>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜尋關鍵字 (例: C-SCAN, Class B, 數位簽章, Big-O)…" />
+      <span class="search-count" id="searchCount">Ctrl+K</span>
+      <div class="search-results-pop" id="searchResults"></div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" id="clozeBtn" title="把關鍵專有名詞蓋起來自測，滑鼠移過或點擊可顯示">🙈 背誦遮罩</button>
+      <button class="btn" id="showAllBtn" title="切換單章檢視或全卷展開">📄 全卷展開</button>
+      <button class="btn" id="themeBtn" title="切換日間 / 夜間模式">🌙 夜間</button>
+      <button class="btn print-only-hide" onclick="window.print()" title="列印或另存 PDF">🖨️ 列印</button>
+    </div>
+  </header>
+
+  <main class="content" id="mainContent">
+
+    <!-- ==================== 總覽 ==================== -->
+    <section class="view-panel active" id="view-overview">
+      <div class="hero-card">
+        <h1 class="hero-title">最新計算機概論 第五版｜Ch06–Ch12 總複習手冊</h1>
+        <p class="hero-desc">完整收錄第 6 至 12 章共 229 頁投影片（含課本補充範例、圖解、表格與程式碼），並內建互動模擬器、背誦挖空模式與 42 題實戰測驗。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>🎯 怎麼複習最快？</h4>
+          <p>① 先按左欄章節順讀重點 → ② 點右上角「🙈 背誦遮罩」自測專有名詞 → ③ 玩過磁碟排程、IP 判別與排序模擬器 → ④ 進「實戰模擬測驗」刷 42 題！</p>
+        </div>
+        <div class="mini-card">
+          <h4>🔥 課本標「※」必考核心</h4>
+          <p>Ch06 特別標註 <code>※6-8 記憶體管理</code>、<code>※6-9 行程管理</code>、<code>※6-10 磁碟管理</code>，計算與圖解題出現機率極高。</p>
+        </div>
+        <div class="mini-card">
+          <h4>💾 進度與錯題本機儲存</h4>
+          <p>每章右上角的「標記已複習」與測驗紀錄皆儲存在瀏覽器本機，不需網路也可離線雙擊開啟使用。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>🗺️ 七大章節考點權重與核心地圖</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>章節</th><th>主題</th><th>必背核心觀念</th><th>常見計算 / 實作考題</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ch06</strong></td><td>作業系統</td>
+                <td>OS 演進 9 類、記憶體 8 法（內部/外部碎片、分頁/需求分頁 V/i 位元）、行程五狀態圖</td>
+                <td>CPU 排程 4 法；磁碟排程 6 法移動順序與總磁軌數計算</td>
+                <td><button class="btn" onclick="goView('ch06')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch07</strong></td><td>程式語言</td>
+                <td>1G~5G 語言、組譯/編譯(3階段)/直譯差異、四大典範譜系、資料型別、流程控制</td>
+                <td><code>Call by Value</code> vs <code>Call by Reference</code> 輸出結果判斷</td>
+                <td><button class="btn" onclick="goView('ch07')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch08</strong></td><td>網路通訊</td>
+                <td>LAN/MAN/WAN、OSI 7 層模型、4 大拓樸優缺點、8 種網路設備、802.3/802.5/FDDI/802.11</td>
+                <td>設備所屬功能與層級、CSMA/CD vs Token Ring、802.11a/b/g/n 頻段與速率</td>
+                <td><button class="btn" onclick="goView('ch08')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch09</strong></td><td>網際網路</td>
+                <td>ARPANET 演進、ADSL/Cable(HFC)/FTTX、TCP/IP 4 層對照 OSI、DNS、URI/URL、Web 2.0、IaaS/PaaS/SaaS</td>
+                <td>IPv4 Class A~E 第一組數字範圍、遮罩、可用網路與主機數計算</td>
+                <td><button class="btn" onclick="goView('ch09')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch10</strong></td><td>資訊安全</td>
+                <td>X.800 主動/被動攻擊、5 大安全服務、9 大惡意程式、病毒 5 生命週期、備份 3 法、IDS 3 法</td>
+                <td>對稱 vs 非對稱加密金鑰配對、數位簽章「雜湊+私鑰簽+公鑰驗」流程</td>
+                <td><button class="btn" onclick="goView('ch10')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch11</strong></td><td>電子商務</td>
+                <td>7 大收益模式、B2C/B2B/C2C/B2G 與 Intranet/Extranet、現金/預付/後付系統</td>
+                <td>加密信用卡(8步) vs 第三者認證(6步) vs SSL/TLS 與 SET(6大角色)</td>
+                <td><button class="btn" onclick="goView('ch11')">前往複習</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ch12</strong></td><td>演算法</td>
+                <td>5 大條件、3 結構、反覆 vs 遞迴、5 技巧（回溯八皇后）、歐幾里德 GCD、搜尋與排序</td>
+                <td>插入排序/氣泡排序步驟追蹤、<code>factorial(3)</code> 呼叫、Big-O 由小到大排序</td>
+                <td><button class="btn" onclick="goView('ch12')">前往複習</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH06 ==================== -->
+    <section class="view-panel" id="view-ch06">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#0284c7">CHAPTER 06｜44 頁</span>
+          <h1>作業系統 (Operating System)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch06" onclick="toggleDone('ch06')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>6-1 ～ 6-5 軟體分類、智財權與作業系統基礎</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>軟體兩大分類 (6-1)</h4>
+            <ul class="clean">
+              <li><strong>系統軟體 (system software)</strong>：負責支援電腦運作，含<span class="cloze">作業系統 (OS)</span>、<span class="cloze">公用程式 (utility)</span>、<span class="cloze">程式開發工具</span>。</li>
+              <li><strong>應用軟體 (application software)</strong>：協助解決特定工作，分<span class="cloze">橫向應用軟體</span>（通用型如文書處理）與<span class="cloze">縱向應用軟體</span>（專屬產業如醫療/POS）。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>智慧財產權與開源 (6-2 ～ 6-3)</h4>
+            <ul class="clean">
+              <li>涵蓋：著作權、商標權、專利權、產地標示、工業設計、積體電路電路佈局權、營業秘密、公平交易（反違反競爭授權）。</li>
+              <li>與電腦軟體關係最密切：<span class="cloze">著作權</span>，包含<span class="cloze">著作人格權</span>與<span class="cloze">著作財產權</span>。</li>
+              <li><strong>開放原始碼軟體</strong>：公開 Beta 測試版、原始碼與文件，供免費下載、修改並回饋整合至新版本。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 640 215" width="600" aria-label="作業系統階層架構圖">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <rect x="70" y="10" width="110" height="32" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="125" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">使用者</text>
+            <rect x="265" y="10" width="110" height="32" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="320" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">使用者</text>
+            <rect x="460" y="10" width="110" height="32" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="515" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">使用者</text>
+            <line x1="125" y1="42" x2="125" y2="63" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="320" y1="42" x2="320" y2="63" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="515" y1="42" x2="515" y2="63" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+            <rect x="60" y="66" width="520" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="320" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">應用軟體（Word、薪資系統等）</text>
+            <rect x="60" y="104" width="256" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="188" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">公用程式</text>
+            <rect x="324" y="104" width="256" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="452" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">程式開發工具</text>
+            <rect x="60" y="142" width="520" height="32" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="320" y="163" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">作業系統 (核心 Kernel / 監督程式 Supervisor Program)</text>
+            <rect x="60" y="178" width="520" height="30" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <text x="320" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">電腦硬體</text>
+            <text x="608" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">系統</text>
+            <text x="608" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">軟體</text>
+            <path d="M585 106 Q595 106 595 140 Q595 174 585 174" fill="none" stroke="#2563eb" stroke-width="2"/>
+          </svg>
+          <div class="diagram-cap">圖 6.4：作業系統介於硬體與應用軟體之間；維持整個 OS 運作的核心程式稱 <strong>Kernel (核心 / 監督程式)</strong></div>
+        </div>
+
+        <p><strong>OS 三大功能 (6-5)</strong>：① <span class="cloze">分配系統資源</span>（CPU、記憶體、磁碟、I/O） ② <span class="cloze">提供執行應用軟體的環境</span> ③ <span class="cloze">提供使用者介面</span>（過去為命令列介面 CLI，現代為圖形化介面 GUI）。</p>
+      </div>
+
+      <div class="card">
+        <h2>6-6 ～ 6-7 作業系統演進與知名作業系統</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>類型</th><th>核心特色與應用場景</th></tr></thead>
+            <tbody>
+              <tr><td><strong>批次系統</strong> (batch processing)</td><td>早期單工系統為提升效率，將相同或類似工作集中成一個<span class="cloze">批次</span>分批執行，再將結果送回使用者。</td></tr>
+              <tr><td><strong>多元程式處理</strong> (multiprogramming)</td><td>同時服務多位使用者或多個程式，核心目的是提升 <span class="cloze">CPU 使用率</span>。</td></tr>
+              <tr><td><strong>分時系統</strong> (time-sharing)</td><td>特殊形式的多元程式處理，主要應用於<span class="cloze">互動式系統 (interactive system)</span>。</td></tr>
+              <tr><td><strong>多處理器系統</strong> (multiprocessor)</td><td>擁有多個 CPU 的系統，又稱為<span class="cloze">平行系統 (parallel system)</span>。</td></tr>
+              <tr><td><strong>叢集式系統</strong> (clustered)</td><td>由兩個或更多個別系統集合而成，集合多個 CPU 共同完成工作。</td></tr>
+              <tr><td><strong>分散式系統</strong> (distributed)</td><td>同一個工作拆成數個部分，透過快速網路連結指派給多部電腦分別執行。</td></tr>
+              <tr><td><strong>即時系統</strong> (real time)</td><td>隨時對輸入訊號立刻回應（如工業自動控制、飛機導航系統）。</td></tr>
+              <tr><td><strong>手持式系統</strong> (handheld)</td><td>應用於 PDA、平板電腦、智慧型手機（iOS、Android、Windows Phone、Symbian、BlackBerry、Palm OS）。</td></tr>
+              <tr><td><strong>嵌入式系統</strong> (embedded)</td><td>無或少許介面、功能精簡，專用於監督與控制特定硬體裝置（如 Smart TV、家電）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>知名 OS 必記人物與年份（依課本原文）：</strong>
+          <span class="cloze">UNIX</span>（1971 年 AT&amp;T 貝爾實驗室 Ken Thompson &amp; Dennis Ritchie，針對 DEC 迷你電腦開發之多使用者分時系統；商業版 Solaris, AIX, HP-UX）、
+          <span class="cloze">Linux</span>（1991 年芬蘭大學生林納斯‧托華斯 Linus Torvalds 以 UNIX 為基礎開發，開放原始碼典範）、
+          <span class="cloze">MS-DOS</span>（課本寫 1975 年 Microsoft 針對 IBM PC 推出，CLI 介面）、
+          <span class="cloze">Mac OS</span>（1984 年 Apple 針對麥金塔推出，帶動 GUI 風潮）。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>※ 6-8 記憶體管理 (必考重點)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>管理方式</th><th>原理與表格記錄</th><th>碎片問題 / 考點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>單一程式處理</strong> (monoprogramming)</td><td>記憶體固定分成「作業系統」與「單一程式資料」兩塊，等程式做完才換下一個。</td><td>無法多工，記憶體利用率低。</td></tr>
+              <tr><td><strong>固定分割法</strong> (fixed partitioning)</td><td>劃分多個大小固定的分割區，以表格記起始位址及長度，每區載入一程式。</td><td>產生<span class="cloze">內部碎片</span>（例：8M 分割區只載入 6M 程式，浪費 2M）。</td></tr>
+              <tr><td><strong>動態分割法</strong> (dynamic partitioning)</td><td>依程式大小劃分剛好的分割區，以「已使用空間分割表」及「可用空間分割表」記錄。</td><td>釋放後容易產生<span class="cloze">外部碎片</span>（總可用空間 4M+6M=10M 足夠，但不連續導致 8M 程式無法載入）。</td></tr>
+              <tr><td><strong>分頁法</strong> (paging)</td><td>實體記憶體分成等大<span class="cloze">頁框 (frame)</span>，程式分成等大<span class="cloze">分頁 (page)</span>，以分頁表對應。</td><td>消除外部碎片，程式可非連續擺放。</td></tr>
+              <tr><td><strong>分段法</strong> (segmenting)</td><td>將程式依邏輯結構劃分成多個<span class="cloze">分段 (segment)</span>（如主程式、資料區、副程式），記錄編號及長度。</td><td>貼近程式模組邏輯，支援保護與共享。</td></tr>
+              <tr><td><strong>虛擬記憶體</strong> (virtual memory)</td><td>規劃輔助儲存裝置（通常是磁碟）作為虛擬記憶體與主記憶體進行交換 (swap)。</td><td>突破實體記憶體容量限制。</td></tr>
+              <tr><td><strong>需求分頁法</strong> (demand paging)</td><td>不必整支程式載入即可執行；分頁表加註<span class="cloze">有效/無效位元 (V / i)</span>，未載入分頁留於磁碟。</td><td>存取到 <code>i</code>（無效）分頁時才從磁碟載入。</td></tr>
+              <tr><td><strong>需求分段法</strong> (demand segmentation)</td><td>同理，不必全部載入，只記錄哪些分段已在主記憶體、其餘留在磁碟。</td><td>結合分段與虛擬記憶體。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 680 175" width="650" aria-label="內部碎片與外部碎片示意">
+            <!-- 固定分割法 -->
+            <rect x="20" y="10" width="190" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="115" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">固定分割法 → 內部碎片</text>
+            <rect x="45" y="40" width="90" height="24" fill="#e9d5ff" stroke="#7c3aed"/>
+            <text x="90" y="56" text-anchor="middle" font-size="11" fill="#0f172a">作業系統</text>
+            <rect x="45" y="64" width="90" height="30" fill="#fef3c7" stroke="#d97706"/>
+            <text x="90" y="83" text-anchor="middle" font-size="11" fill="#0f172a">程式 B (6M)</text>
+            <rect x="45" y="94" width="90" height="14" fill="#fecaca" stroke="#ef4444"/>
+            <text x="172" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">← 2M 內部碎片</text>
+            <text x="155" y="83" font-size="10.5" fill="#475569">8M 區</text>
+            <rect x="45" y="108" width="90" height="38" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="90" y="131" text-anchor="middle" font-size="11" fill="#0f172a">可用 16M</text>
+
+            <!-- 動態分割法 -->
+            <rect x="230" y="10" width="210" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="335" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">動態分割法 → 外部碎片</text>
+            <rect x="250" y="40" width="95" height="26" fill="#fef3c7" stroke="#d97706"/>
+            <text x="297" y="57" text-anchor="middle" font-size="11" fill="#0f172a">程式 D (8M)</text>
+            <rect x="250" y="66" width="95" height="18" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="297" y="79" text-anchor="middle" font-size="10.5" fill="#0369a1">可用 (4M)</text>
+            <rect x="250" y="84" width="95" height="34" fill="#fef3c7" stroke="#d97706"/>
+            <text x="297" y="105" text-anchor="middle" font-size="11" fill="#0f172a">程式 C (14M)</text>
+            <rect x="250" y="118" width="95" height="24" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="297" y="134" text-anchor="middle" font-size="10.5" fill="#0369a1">可用 (6M)</text>
+            <text x="392" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">外部碎片</text>
+            <text x="392" y="111" text-anchor="middle" font-size="10" fill="#475569">4+6=10M</text>
+            <text x="392" y="124" text-anchor="middle" font-size="10" fill="#475569">8M 仍進不去</text>
+
+            <!-- 需求分頁法 -->
+            <rect x="460" y="10" width="205" height="150" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="562" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">需求分頁表 (V / i)</text>
+            <rect x="476" y="42" width="172" height="22" fill="#f1f5f9" stroke="#94a3b8"/>
+            <text x="562" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">分頁 | 頁框 | 有效位元</text>
+            <rect x="476" y="64" width="172" height="21" fill="#dcfce7" stroke="#94a3b8"/>
+            <text x="562" y="79" text-anchor="middle" font-size="11" fill="#0f172a"> 0   |  3  |  V (在主記憶體)</text>
+            <rect x="476" y="85" width="172" height="21" fill="#fee2e2" stroke="#94a3b8"/>
+            <text x="562" y="100" text-anchor="middle" font-size="11" fill="#0f172a"> 1   |  -  |  i (仍在磁碟)</text>
+            <rect x="476" y="106" width="172" height="21" fill="#dcfce7" stroke="#94a3b8"/>
+            <text x="562" y="121" text-anchor="middle" font-size="11" fill="#0f172a"> 2   |  6  |  V (在主記憶體)</text>
+            <rect x="476" y="127" width="172" height="21" fill="#fee2e2" stroke="#94a3b8"/>
+            <text x="562" y="142" text-anchor="middle" font-size="11" fill="#0f172a"> 3   |  -  |  i (仍在磁碟)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>※ 6-9 行程管理 &amp; CPU 排程演算法</h2>
+        <p><strong>行程 (process)</strong>：正在執行中的程式。</p>
+        <div class="diagram-box">
+          <svg viewBox="0 0 700 205" width="660" aria-label="行程五種狀態圖">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <rect x="20" y="34" width="84" height="40" rx="20" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+            <text x="62" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">建立</text>
+
+            <rect x="208" y="34" width="92" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="254" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">就緒</text>
+
+            <rect x="415" y="34" width="96" height="40" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="463" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">執行中</text>
+
+            <rect x="596" y="34" width="84" height="40" rx="20" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="638" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">結束</text>
+
+            <rect x="310" y="138" width="98" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="359" y="163" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">等待中</text>
+
+            <line x1="104" y1="54" x2="205" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="155" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">允許進入主記憶體</text>
+
+            <path d="M 300 44 Q 358 24 412 44" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="358" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">開始使用 CPU</text>
+
+            <path d="M 415 66 Q 358 88 303 66" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="358" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">時間配額終止</text>
+
+            <line x1="511" y1="54" x2="593" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="552" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">離開</text>
+
+            <path d="M 463 74 L 463 158 L 411 158" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="546" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">等待輸出入動作</text>
+            <text x="546" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">或其它資源</text>
+
+            <path d="M 310 158 L 254 158 L 254 77" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="172" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">輸出入完成或</text>
+            <text x="172" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">已取得資源</text>
+          </svg>
+          <div class="diagram-cap">圖 6.25：行程五種狀態圖（注意：「等待中」完成資源取得後必須回到<span class="cloze">就緒</span>，不能直接跳回執行中！）</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>1. 先來先做 (FCFS)</h4>
+            <p>依照行程抵達的先後順序執行，先來的先做，做完再輪到下一個。</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. 最短的工作先做 (SJF)</h4>
+            <p>檢查就緒狀態下所有行程，依所需執行時間由小到大排序，從時間最短的開始執行。</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. 優先權 (Priority)</h4>
+            <p>依事先決定的優先權定義計算順序，依優先順序給予 CPU 使用權。</p>
+          </div>
+          <div class="mini-card">
+            <h4>4. 循環分配 (Round Robin)</h4>
+            <p>輪流分配一個<span class="cloze">時間配額</span>；配額用完立刻交出 CPU 讓下一個使用，適合分時互動系統。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>※ 6-10 磁碟管理與互動排程模擬器</h2>
+        <ul class="clean">
+          <li><strong>FCFS</strong>（先來先做）：依工作抵達順序處理，不管讀寫頭位置。</li>
+          <li><strong>SSTF</strong>（搜尋時間最短先做）：每次選距離目前讀寫頭最近的工作先處理。</li>
+          <li><strong>SCAN</strong>（掃描法／電梯法）：從目前位置一路往某一端端點移動並處理，抵達端點（0 或 99）後再折返往另一端。</li>
+          <li><strong>C-SCAN</strong>（循環掃描法）：抵達一端端點後，不反方向處理，而是直接移回起點端點，以「同方向」重新掃描。</li>
+          <li><strong>LOOK / C-LOOK</strong>（觀察法 / 循環觀察法）：從 SCAN / C-SCAN 改良，讀寫頭只移動到<span class="cloze">目前工作編號最大與最小的位置</span>即可，不必走到磁碟盡頭 (0 或 99)。</li>
+        </ul>
+
+        <div class="lab-box">
+          <h3 style="margin-top:0">🧪 互動式磁碟排程模擬器（預設載入課本範例：起點 25、磁軌 0~99）</h3>
+          <div class="lab-controls">
+            <label>起始磁軌：<input type="number" id="diskStart" value="25" min="0" max="99" style="width:65px"></label>
+            <label>工作佇列：<input type="text" id="diskQueue" value="50, 85, 27, 66, 9, 68, 32, 42" style="width:240px"></label>
+            <label>初始方向：
+              <select id="diskDir">
+                <option value="down">先往小號 (→ 0)</option>
+                <option value="up">先往大號 (→ 99)</option>
+              </select>
+            </label>
+            <button class="btn" onclick="loadCscanPreset()">載入課本 C-SCAN 動態範例</button>
+            <button class="btn" onclick="resetDiskPreset()">↺ 回復預設</button>
+          </div>
+          <div class="pill-tabs" id="diskAlgoTabs">
+            <button class="pill-tab active" data-algo="FCFS">FCFS</button>
+            <button class="pill-tab" data-algo="SSTF">SSTF</button>
+            <button class="pill-tab" data-algo="SCAN">SCAN</button>
+            <button class="pill-tab" data-algo="CSCAN">C-SCAN</button>
+            <button class="pill-tab" data-algo="LOOK">LOOK</button>
+            <button class="pill-tab" data-algo="CLOOK">C-LOOK</button>
+          </div>
+          <div class="diagram-box" style="margin:8px 0">
+            <svg id="diskSvg" viewBox="0 0 680 220" width="660"></svg>
+          </div>
+          <div class="stat-row" id="diskStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH07 ==================== -->
+    <section class="view-panel" id="view-ch07">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#7c3aed">CHAPTER 07｜38 頁</span>
+          <h1>程式語言 (Programming Languages)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch07" onclick="toggleDone('ch07')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>7-1 程式語言的演進與執行過程</h2>
+        <p>基本定義：<strong>指令 (instruction)</strong> 是基本命令；<strong>程式 (program)</strong> 是有順序的指令集合。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>世代</th><th>名稱</th><th>核心特徵與翻譯工具</th><th>可攜性</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1G</strong></td><td>機器語言 (machine)</td><td>純由 <code>0</code> 與 <code>1</code> 組成，含<span class="cloze">運算碼 (op-code)</span> 與<span class="cloze">運算元 (operand)</span>。</td><td>機器相關，無可攜性</td></tr>
+              <tr><td><strong>2G</strong></td><td>組合語言 (assembly)</td><td>如 <code>LDA/ADD/STA/RESW</code>，須經<span class="cloze">組譯程式 (assembler)</span> 轉為目的碼。</td><td>機器相關，無可攜性</td></tr>
+              <tr><td><strong>3G</strong></td><td>高階語言 (high-level)</td><td>語法近似英文，須經<span class="cloze">直譯程式</span>或<span class="cloze">編譯程式</span>轉換。</td><td>機器無關，具可攜性</td></tr>
+              <tr><td><strong>4G</strong></td><td>超高階語言</td><td>在套裝軟體內選取工具、介面、資料庫或控制項快速開發（如 Visual Studio）。</td><td>高開發效率</td></tr>
+              <tr><td><strong>5G</strong></td><td>自然語言</td><td>允許多種方式敘述同一事件，主要應用於<span class="cloze">人工智慧 (AI)</span>。</td><td>人機自然互動</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>編譯程式 (Compiler) 三大組成</h4>
+            <ul class="clean">
+              <li>① <span class="cloze">分析程式 (scanner)</span></li>
+              <li>② <span class="cloze">剖析程式 (parser)</span></li>
+              <li>③ <span class="cloze">目的碼產生程式 (code generator)</span></li>
+              <li>編譯產生目的碼 (object code) 後，須經<span class="cloze">連結程式 / 載入程式 (loader)</span> 載入記憶體才能執行。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>直譯程式 (Interpreter) vs 編譯</h4>
+            <ul class="clean">
+              <li>同樣會做語法分析與語意剖析，但直譯程式<span class="cloze">不會產生目的碼</span>。</li>
+              <li>而是「每翻譯一行敘述，就立刻執行該敘述」。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 700 88" width="670" aria-label="程式執行過程">
+            <defs>
+              <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+            </defs>
+            <rect x="6" y="18" width="114" height="46" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+            <text x="63" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1. 文字編輯器</text>
+            <text x="63" y="54" text-anchor="middle" font-size="10.5" fill="#4c1d95">→ 原始程式</text>
+            <line x1="120" y1="41" x2="142" y2="41" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr7)"/>
+
+            <rect x="145" y="18" width="100" height="46" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+            <text x="195" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">2. 巨集處理程式</text>
+            <line x1="245" y1="41" x2="267" y2="41" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr7)"/>
+
+            <rect x="270" y="18" width="128" height="46" rx="8" fill="#ddd6fe" stroke="#6d28d9"/>
+            <text x="334" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">3. 組譯 / 編譯程式</text>
+            <text x="334" y="54" text-anchor="middle" font-size="10.5" fill="#4c1d95">→ 目的碼 (4.偵錯)</text>
+            <line x1="398" y1="41" x2="420" y2="41" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr7)"/>
+
+            <rect x="423" y="18" width="132" height="46" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+            <text x="489" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">5. 連結 / 載入程式</text>
+            <text x="489" y="54" text-anchor="middle" font-size="10.5" fill="#4c1d95">結合其他目的碼/函式庫</text>
+            <line x1="555" y1="41" x2="577" y2="41" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr7)"/>
+
+            <rect x="580" y="18" width="112" height="46" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="636" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">單一目的碼</text>
+            <text x="636" y="54" text-anchor="middle" font-size="10.5" fill="#166534">在記憶體執行</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>7-2 程式語言的分類（四大典範）</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>1. 命令式 (Imperative)</h4>
+            <p>由一連串命令與程序逐步執行得到結果：</p>
+            <ul class="clean">
+              <li><strong>FORTRAN</strong> (1954 IBM 科學計算) → BASIC → Visual Basic</li>
+              <li><strong>ALGOL60</strong> (1960 描述演算法) → Pascal (校園教學) → Modula 2/3</li>
+              <li>ALGOL60 → CPL → BCPL → <strong>C</strong> (1972 AT&amp;T Dennis Ritchie，可攜且快)</li>
+              <li><strong>COBOL</strong> (1959 美國國防部協會，檔案處理與商業計算)、<strong>Ada / Ada 95</strong> (即時/同步運算)</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>2. 函數式 (Functional)</h4>
+            <p>將程式視為數個基本函數組合而成，代表語言：<span class="cloze">LISP</span>、<span class="cloze">ML (Standard ML)</span>、Miranda、Gofer、Scheme、CLOS（譜系含 ISWIM、SASL、Mac/Inter/Common Lisp）。</p>
+            <h4 style="margin-top:10px">3. 邏輯式 (Logic Paradigm)</h4>
+            <p>代表首推 <span class="cloze">PROLOG</span>，具邏輯推理性，常用於搜尋資料庫、撰寫編譯器、開發專家系統。</p>
+          </div>
+          <div class="mini-card" style="grid-column: 1 / -1;">
+            <h4>4. 物件導向式 (Object-Oriented)</h4>
+            <p>代表：<span class="cloze">Simula</span>、<span class="cloze">SmallTalk</span>、<span class="cloze">C++</span> (AT&amp;T 承襲 C)、<span class="cloze">Java</span> (Sun 承襲 C++)、<span class="cloze">C#</span> (從 C/C++ 發展，現代化且型別安全)。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>7-3 ～ 7-4 資料型別、流程控制與傳值／傳址呼叫</h2>
+        <div class="grid-2">
+          <div>
+            <h3>資料型別階層 (7-3-1)</h3>
+            <ul class="clean">
+              <li><strong>整數</strong>：<code>byte</code> → <code>short</code> → <code>int</code> → <code>long</code>（每往右一級空間增為 <strong>2 倍</strong>）</li>
+              <li><strong>浮點數</strong>：<code>float</code> → <code>double</code>（空間為 <strong>2 倍</strong>）</li>
+              <li><strong>字元 / 布林</strong>：<code>char</code> / <code>boolean</code>（<code>true</code> 或 <code>false</code>）</li>
+              <li><strong>宣告形式</strong>：變數、常數 (<code>final float PI</code>)、列舉 (<code>enum</code>)、結構 (<code>struct</code>)、一維陣列 <code>int[] a = new int[3]</code>、二維陣列 <code>int[2][3]</code>。</li>
+            </ul>
+            <h3>流程控制結構 (7-3-2)</h3>
+            <ul class="clean">
+              <li><strong>判斷結構</strong>：<code>if</code>、<code>if...else</code>、<code>switch (expr) { case ... default: ... }</code></li>
+              <li><strong>迴圈結構</strong>：<code>while</code>（前測）、<code>do...while</code>（後測，至少執行一次）、<code>for(expr1; expr2; expr3)</code></li>
+            </ul>
+            <h3>程式設計 5 步驟 (7-4)</h3>
+            <p>1. 定義與分析問題 → 2. 設計演算法 → 3. 撰寫程式 → 4. 偵錯與測試 → 5. 維護與更新</p>
+          </div>
+          <div>
+            <h3>必考比較：傳值呼叫 vs 傳址呼叫 (7-3-3)</h3>
+            <div class="mini-card" style="margin-bottom:8px">
+              <h4>傳值呼叫 (Call by Value)</h4>
+              <pre style="margin:6px 0">int x = 1, y = 100;
+swap(x, y); // 傳入值複本
+printf("%d %d", x, y); // 印出 <span style="color:#fde047;font-weight:700">1 100</span></pre>
+              <p>只複製數值給形參 <code>i, j</code>，原本的 <code>x, y</code> <strong>不會改變</strong>。</p>
+            </div>
+            <div class="mini-card">
+              <h4>傳址呼叫 (Call by Reference)</h4>
+              <pre style="margin:6px 0">int x = 1, y = 100;
+swap(&amp;x, &amp;y); // 傳入記憶體位址
+printf("%d %d", x, y); // 印出 <span style="color:#86efac;font-weight:700">100 1</span></pre>
+              <p>透過指標 <code>*i, *j</code> 直接存取原位址，原本的 <code>x, y</code> <strong>會成功互換</strong>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH08 ==================== -->
+    <section class="view-panel" id="view-ch08">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#0d9488">CHAPTER 08｜41 頁</span>
+          <h1>網路通訊 (Network Communications)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch08" onclick="toggleDone('ch08')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>8-1 ～ 8-4 網路類型與運作方式</h2>
+        <p><strong>三大用途</strong>：資源分享、硬體共用、訊息傳遞與交換。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>類型</th><th>涵蓋範圍</th><th>常見速率 / 技術實例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>區域網路 (LAN)</strong></td><td>單一建築物或緊鄰建築物（&lt;10 公里）</td><td>10Mbps ～ 1Gbps，例：乙太網路</td></tr>
+              <tr><td><strong>都會網路 (MAN)</strong></td><td>同一城市或數十公里範圍</td><td>50Kbps ～ 100Mbps，例：DQDB、FDDI、有線電視</td></tr>
+              <tr><td><strong>廣域網路 (WAN)</strong></td><td>國家或洲際跨距</td><td>經電話線、光纖連接；例：Internet、ATM、訊框中繼</td></tr>
+              <tr><td><strong>互聯網 (Internetwork)</strong></td><td>兩個以上網路相互連接</td><td>經路由器/閘道器串接</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>運作方式</strong>：<span class="cloze">主從式 (Client-Server)</span>（如 Linux, UNIX, Windows Server，分伺服器與用戶端版）、<span class="cloze">對等式 (Peer-to-Peer)</span>（如 Windows XP/7, LANtastic）、混合式。</p>
+      </div>
+
+      <div class="card">
+        <h2>8-5 OSI 參考模型（七層必背）</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 650 265" width="620" aria-label="OSI 7層參考模型">
+            <rect x="20" y="6" width="610" height="252" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+            <text x="325" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">真實系統環境 (Real Systems Environment)</text>
+            <rect x="65" y="34" width="520" height="198" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+            <text x="325" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">OSI 環境 (OSI Environment，第 1～7 層)</text>
+            <rect x="105" y="138" width="440" height="68" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+            <text x="325" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">網路環境 (Network Environment，第 1～3 層)</text>
+
+            <rect x="180" y="12" width="290" height="18" rx="4" fill="#d9f99d" stroke="#65a30d"/>
+            <text x="325" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">應用程式（電腦 A ↔ 電腦 B）</text>
+
+            <g font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">
+              <rect x="180" y="38" width="290" height="21" fill="#fef08a" stroke="#ca8a04"/><text x="325" y="53">7. 應用層 (Application Layer)</text>
+              <rect x="180" y="59" width="290" height="21" fill="#fed7aa" stroke="#ea580c"/><text x="325" y="74">6. 表達層 (Presentation Layer)</text>
+              <rect x="180" y="80" width="290" height="21" fill="#fbcfe8" stroke="#db2777"/><text x="325" y="95">5. 會議層 (Session Layer)</text>
+              <rect x="180" y="101" width="290" height="21" fill="#ddd6fe" stroke="#7c3aed"/><text x="325" y="116">4. 傳輸層 (Transport Layer)</text>
+              <rect x="180" y="122" width="290" height="21" fill="#bfdbfe" stroke="#2563eb"/><text x="325" y="137">3. 網路層 (Network Layer)</text>
+              <rect x="180" y="143" width="290" height="21" fill="#bae6fd" stroke="#0284c7"/><text x="325" y="158">2. 資料連結層 (Data Link Layer)</text>
+              <rect x="180" y="164" width="290" height="21" fill="#e2e8f0" stroke="#475569"/><text x="325" y="179">1. 實體層 (Physical Layer)</text>
+            </g>
+          </svg>
+        </div>
+        <p style="text-align:center;font-size:0.86rem;color:var(--text-muted)">口訣記憶（由下 1→7）：<strong>實、連、網、傳、會、表、應</strong>；第 <span class="cloze">1～3 層</span>屬「網路環境」。</p>
+      </div>
+
+      <div class="card">
+        <h2>8-6 ～ 8-8 網路拓樸、傳輸媒介與網路設備</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>拓樸 (Topology)</th><th>優點</th><th>缺點</th></tr></thead>
+            <tbody>
+              <tr><td><strong>匯流排 (Bus)</strong></td><td>結構簡單、成本低，可用中繼器延伸距離。</td><td>共用單一通道，節點多影響效能、難找故障點、主線斷全體癱瘓。</td></tr>
+              <tr><td><strong>星狀 (Star)</strong></td><td>中央設備控管，架設維護與錯誤偵測容易；單一線路壞不影響其他電腦。</td><td>線材成本高；中央設備（如集線器）故障則全體癱瘓。</td></tr>
+              <tr><td><strong>環狀 (Ring)</strong></td><td>單向傳輸（Token Ring / FDDI），線材少、擴充容易、高速穩定。</td><td>線路中斷會癱瘓整個環；增刪或故障節點影響整體。</td></tr>
+              <tr><td><strong>網狀 (Mesh)</strong></td><td>任兩點有獨立傳輸線，可靠度與容錯力最高。</td><td>線路成本極高、佈線最複雜。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px">
+          <div class="mini-card">
+            <h4>傳輸媒介兩大類 (8-7)</h4>
+            <ul class="clean">
+              <li><strong>導向媒介</strong>：實體路徑，含<span class="cloze">雙絞線</span>（UTP 無遮蔽 / STP 遮蔽，Cat.1~Cat.6）、<span class="cloze">同軸纜線</span>（基頻/寬頻；10Base2 細、10Base5 粗）、<span class="cloze">光纖</span>（單模長距高速、多模短距便宜，抗電磁干擾）。</li>
+              <li><strong>無導向媒介</strong>：透過空氣/水傳電磁波，含<span class="cloze">無線電、微波</span>（陸地與衛星）、<span class="cloze">紅外線</span>（短距視線）、<span class="cloze">雷射</span>（單向視線、易受天候影響）。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>八大網路設備功能 (8-8)</h4>
+            <ul class="clean">
+              <li><strong>數據機 (Modem)</strong>：調變（數位→類比）與解調變（類比→數位）。</li>
+              <li><strong>網路卡 (NIC)</strong>：電腦資料與傳輸訊號轉換。</li>
+              <li><strong>中繼器 (Repeater)</strong>：增強衰減訊號，突破纜線長度上限。</li>
+              <li><strong>集線器 (Hub)</strong>：與中繼器同原理，但著重於接收訊號並分送。</li>
+              <li><strong>橋接器 (Bridge)</strong>：連接不同區段形成一個區域網路。</li>
+              <li><strong>路由器 (Router)</strong>：連接多個 LAN 或 WAN 形成互聯網。</li>
+              <li><strong>閘道器 (Gateway)</strong>：連接多網路且能<span class="cloze">轉換不同通訊協定</span>（例 SNA↔LAN）。</li>
+              <li><strong>交換器 (Switch)</strong>：分 Layer 2 交換器與 Layer 3 交換器。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>8-9 ～ 8-10 區域網路標準與無線通訊</h2>
+        <ul class="clean">
+          <li><strong>IEEE 802.3 (Ethernet 乙太網路)</strong>：採用 <span class="cloze">CSMA/CD</span>（載波感測多重存取／碰撞偵測：先聽再送、邊送邊聽、發生碰撞等待隨機時間重送），速率 10M / 100M / 1G / 10Gbps。</li>
+          <li><strong>IEEE 802.5 (Token Ring 記號環)</strong>：4 / 16 Mbps，採<span class="cloze">記號通行法 (Token Passing)</span>，不會發生碰撞。</li>
+          <li><strong>FDDI</strong>：100Mbps，採雙環結構光纖，有效距離最遠 100 公里。</li>
+          <li><strong>WPAN (無線個人網路)</strong>：藍牙 (<span class="cloze">IEEE 802.15.1</span>, 2.4GHz, 10m)、ZigBee (<span class="cloze">IEEE 802.15.4</span>)、UWB、NFC。</li>
+          <li><strong>WMAN / WWAN</strong>：WiMAX (<span class="cloze">IEEE 802.16</span>, 理論 50km/75Mbps)；1G(AMPS 類比) → 2G(GSM/CDMA, 2.5G GPRS/EDGE) → 3G(WCDMA/CDMA2000, 3.5G HSDPA, 3.75G HSUPA) → 4G(LTE/WiMAX 802.16m)。</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>IEEE 802.11 標準 (表 7.6)</th><th>頻段</th><th>傳輸速率</th><th>傳輸距離</th></tr></thead>
+            <tbody>
+              <tr><td><strong>802.11</strong></td><td>紅外線、2.4GHz</td><td>1、2 Mbps</td><td>100 公尺</td></tr>
+              <tr><td><strong>802.11a</strong></td><td>5GHz</td><td>6, 9, 12, 18, 24, 36, 48, 54 Mbps</td><td>50 公尺</td></tr>
+              <tr><td><strong>802.11b</strong></td><td>2.4GHz</td><td>1, 2, 5.5, 11 Mbps</td><td>100 公尺</td></tr>
+              <tr><td><strong>802.11g</strong></td><td>2.4GHz</td><td>6 ～ 54 Mbps</td><td>100 公尺</td></tr>
+              <tr><td><strong>802.11n</strong> (依課本表 7.6)</td><td>5GHz</td><td>108 Mbps</td><td>50 公尺</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH09 ==================== -->
+    <section class="view-panel" id="view-ch09">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#ea580c">CHAPTER 09｜37 頁</span>
+          <h1>網際網路 (The Internet)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch09" onclick="toggleDone('ch09')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>9-1 ～ 9-3 起源、連網方式與網路資源</h2>
+        <p><strong>起源演進</strong>：由集中式轉向<span class="cloze">封包交換網路</span>；發展歷程：<span class="cloze">ARPANET → MILNET → NSFNET → USENET / BITNET → Internet 2</span>。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>有線上網 (表 9.1)</th><th>傳輸媒介</th><th>傳輸速率 (bps)</th><th>頻寬分配</th></tr></thead>
+            <tbody>
+              <tr><td><strong>市話撥接</strong></td><td>電話線</td><td>最慢 (56K)</td><td>獨自使用</td></tr>
+              <tr><td><strong>ADSL</strong> (含分波器分離電話與數據機)</td><td>電話線</td><td>快 (512K/64K ～ 12M/1M)</td><td>獨自使用</td></tr>
+              <tr><td><strong>FTTx</strong> (光世代光纖)</td><td>光纖</td><td>最快 (10M/2M ～ 100M/5M)</td><td>獨自使用</td></tr>
+              <tr><td><strong>Cable Modem</strong> (HFC 混合光纖同軸)</td><td>同軸纜線</td><td>快 (384K/64K ～ 3M/640K)</td><td><span class="cloze">共享頻寬</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>表 9.2 無線上網</strong>：Wi-Fi (54Mbps / 100m)、WiMAX (30Mbps / 偏遠 5km、都會 2~7km)、3G/3.5G/3.75G (2Mbps / 3~12km)。</p>
+        <p><strong>實用網路資源 (9-3)</strong>：WWW (HTTP)、E-mail (<span class="cloze">SMTP 傳送 / POP 接收</span>)、Telnet、BBS、FTP、News Group (NNTP)、搜尋引擎、即時通訊、VoIP、多媒體串流 (broadcast / unicast / multicast)、P2P。</p>
+      </div>
+
+      <div class="card">
+        <h2>9-4 TCP/IP 參考模型 (對照 OSI 7 層)</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 650 180" width="620" aria-label="OSI與TCP/IP對照圖">
+            <g font-size="12" font-weight="700" fill="#0f172a">
+              <text x="155" y="16" text-anchor="middle">OSI 參考模型 (7層)</text>
+              <text x="455" y="16" text-anchor="middle">TCP/IP 參考模型 (4層)</text>
+              <rect x="40" y="24" width="230" height="21" fill="#fef08a" stroke="#ca8a04"/><text x="155" y="39" text-anchor="middle">7. 應用層</text>
+              <rect x="40" y="45" width="230" height="21" fill="#fed7aa" stroke="#ea580c"/><text x="155" y="60" text-anchor="middle">6. 表達層</text>
+              <rect x="40" y="66" width="230" height="21" fill="#fbcfe8" stroke="#db2777"/><text x="155" y="81" text-anchor="middle">5. 會議層</text>
+              <rect x="40" y="87" width="230" height="21" fill="#ddd6fe" stroke="#7c3aed"/><text x="155" y="102" text-anchor="middle">4. 傳輸層</text>
+              <rect x="40" y="108" width="230" height="21" fill="#bfdbfe" stroke="#2563eb"/><text x="155" y="123" text-anchor="middle">3. 網路層</text>
+              <rect x="40" y="129" width="230" height="21" fill="#bae6fd" stroke="#0284c7"/><text x="155" y="144" text-anchor="middle">2. 資料連結層</text>
+              <rect x="40" y="150" width="230" height="21" fill="#e2e8f0" stroke="#475569"/><text x="155" y="165" text-anchor="middle">1. 實體層</text>
+
+              <rect x="300" y="24" width="310" height="63" fill="#fef08a" stroke="#ca8a04"/>
+              <text x="345" y="45" text-anchor="middle">4. 應用層</text>
+              <text x="490" y="48" text-anchor="middle" font-size="11" fill="#854d0e">FTP · DNS · SMTP · Telnet</text>
+              <text x="490" y="68" text-anchor="middle" font-size="11" fill="#854d0e">POP · HTTP · SNTP* · NNTP</text>
+
+              <rect x="300" y="87" width="310" height="21" fill="#ddd6fe" stroke="#7c3aed"/>
+              <text x="345" y="102" text-anchor="middle">3. 傳輸層</text>
+              <text x="490" y="102" text-anchor="middle" font-size="11" fill="#5b21b6">TCP · UDP</text>
+
+              <rect x="300" y="108" width="310" height="21" fill="#bfdbfe" stroke="#2563eb"/>
+              <text x="345" y="123" text-anchor="middle">2. 網路層</text>
+              <text x="490" y="123" text-anchor="middle" font-size="11" fill="#1e40af">IP</text>
+
+              <rect x="300" y="129" width="310" height="42" fill="#93c5fd" stroke="#1d4ed8"/>
+              <text x="455" y="154" text-anchor="middle">1. 連結層 (Link Layer)</text>
+            </g>
+          </svg>
+          <div class="diagram-cap">*註：課本投影片圖示原文寫 <code>SNTP</code>。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>9-5 IP 位址、DNS 與 URI / URL</h2>
+        <p><strong>IPv4</strong> 為 <span class="cloze">32 位元</span>，分成四組 8 位元十進位（例 <code>140.112.30.22</code>）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Class</th><th>位元開頭</th><th>第一組數字</th><th>預設遮罩位址</th><th>可連接的網路數</th><th>每個網路可用主機數</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td><code>0...</code></td><td><span class="cloze">1 ～ 126</span></td><td><code>255.0.0.0</code></td><td>126 (2<sup>7</sup>-2，0.0.0.0 與 127.0.0.0 保留)</td><td>16,777,214 (2<sup>24</sup>-2)</td></tr>
+              <tr><td><strong>B</strong></td><td><code>10...</code></td><td><span class="cloze">128 ～ 191</span></td><td><code>255.255.0.0</code></td><td>16,384 (2<sup>14</sup>)</td><td>65,534 (2<sup>16</sup>-2)</td></tr>
+              <tr><td><strong>C</strong></td><td><code>110...</code></td><td><span class="cloze">192 ～ 223</span></td><td><code>255.255.255.0</code></td><td>2,097,152 (2<sup>21</sup>)</td><td>254 (2<sup>8</sup>-2)</td></tr>
+              <tr><td><strong>D</strong></td><td><code>1110...</code></td><td>224 ～ 239</td><td colspan="3">群播位址 (Multicast)</td></tr>
+              <tr><td><strong>E</strong></td><td><code>1111...</code></td><td>240 ～ 255</td><td colspan="3">實驗性網路</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-box">
+          <h3 style="margin-top:0">🧪 互動 IPv4 等級與二進位檢查器</h3>
+          <div class="lab-controls">
+            <label>輸入 IPv4 位址：<input type="text" id="ipInput" value="140.112.30.22" style="width:160px"></label>
+            <button class="btn" onclick="setIp('10.20.30.40')">Class A</button>
+            <button class="btn" onclick="setIp('140.112.30.22')">Class B (課本例)</button>
+            <button class="btn" onclick="setIp('192.168.1.100')">Class C</button>
+            <button class="btn" onclick="setIp('224.0.0.1')">Class D</button>
+          </div>
+          <div id="ipResult" style="font-size:0.88rem"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>DNS 網域名稱 (9-5-2)</h4>
+            <p>以小數點分隔（如 <code>ntucsa.csie.ntu.edu.tw</code>）。傳統頂層：<code>com, edu, gov, mil, int, ent, org</code>；ICANN 增列：<code>biz, info, name, aero, coop, pro, museum</code>。</p>
+          </div>
+          <div class="mini-card">
+            <h4>URI 與 URL (9-5-3)</h4>
+            <p><strong>URL 是 URI 的子集</strong>。格式：<code>通訊協定://伺服器名稱[:通訊埠編號]/資料夾/.../文件名稱</code>。常見協定：<code>http://</code>、<code>ftp://</code>、<code>file:///</code>、<code>mailto:</code>、<code>news:</code>、<code>telnet://</code>。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>9-6 ～ 9-8 Web 2.0、雲端運算與網頁設計</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>現象</th><th>Web 1.0</th><th>Web 2.0 (使用者即生產者、集體智慧)</th></tr></thead>
+            <tbody>
+              <tr><td>架構 / 行為模式</td><td>主從式 / 下載、閱讀</td><td>Web Services / 上傳、書寫</td></tr>
+              <tr><td>內容單位 / 生產者</td><td>網頁 / 網頁設計者</td><td>文章、記錄 / 每個使用者</td></tr>
+              <tr><td>主導者 / 社群模式</td><td>精通電腦的專家 / BBS、新聞群組、聊天室</td><td>大量業餘人士 / 部落格、微網誌 (限 140 字元/70 中文字)</td></tr>
+              <tr><td>商業模式</td><td>以販售產品為主</td><td>以提供服務為主</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>雲端運算三大服務模式 (9-7)</h4>
+            <ul class="clean">
+              <li><strong>IaaS</strong>：設備即服務（Infrastructure as a Service）</li>
+              <li><strong>PaaS</strong>：平台即服務（Platform as a Service）</li>
+              <li><strong>SaaS</strong>：軟體即服務（Software as a Service，例 Google Docs）</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>網頁設計 4 階段與語言 (9-8)</h4>
+            <p><strong>流程</strong>：1.蒐集資料與規劃架構 → 2.網頁製作與測試 → 3.上傳至 Web 伺服器並推廣 → 4.更新與維護。<br><strong>瀏覽器端</strong>：HTML, CSS, VRML, XML/XSL, DHTML, XHTML, Java Applet, ActiveX, JavaScript, VBScript；<strong>伺服器端</strong>：CGI, JSP, PHP, ASP。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH10 ==================== -->
+    <section class="view-panel" id="view-ch10">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#dc2626">CHAPTER 10｜25 頁</span>
+          <h1>資訊安全 (Information Security)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch10" onclick="toggleDone('ch10')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>10-1 ～ 10-4 OSI 安全架構、惡意程式與攻擊手法</h2>
+        <p><strong>BS 7799 (ISMS)</strong> 定義資訊是組織重要資產；<strong>ITU-T X.800 OSI 安全架構</strong>三大重點：<span class="cloze">安全攻擊</span>、<span class="cloze">安全服務</span>、<span class="cloze">安全機制</span>。</p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>安全攻擊 (10-1-1)</h4>
+            <ul class="clean">
+              <li><strong>主動式攻擊</strong>：<span class="cloze">攔截並竄改訊息</span>（破壞資料完整性）。</li>
+              <li><strong>被動式攻擊</strong>：<span class="cloze">偷窺訊息</span>（竊聽內容但不竄改，破壞保密性）。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>五大安全服務 (10-1-2)</h4>
+            <ul class="clean">
+              <li>① 認證 (authentication)</li>
+              <li>② 存取控制 (access control)</li>
+              <li>③ 保密性 (confidentiality)</li>
+              <li>④ 完整性 (integrity)</li>
+              <li>⑤ 不可否認性 (nonrepudiation)</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>病毒生命週期 (10-3-1)</h4>
+            <p>五階段順序：<span class="cloze">創造期 → 孕育期 → 潛伏期 → 發病期 → 死亡期</span>。<br>途徑：網路、電郵、即時通訊、社交網站、誘騙下載。</p>
+          </div>
+        </div>
+
+        <h3>九大惡意程式 (Malware) 對照表 (10-3)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>惡意程式</th><th>核心特徵與行為</th></tr></thead>
+            <tbody>
+              <tr><td><strong>電腦病毒 (virus)</strong></td><td><span class="cloze">依附於檔案或開機磁區</span>，自我複製到其他檔案。</td></tr>
+              <tr><td><strong>蠕蟲 (worm)</strong></td><td>不需依附檔案，直接透過<span class="cloze">網路自我複製</span>到其他電腦。</td></tr>
+              <tr><td><strong>特洛伊木馬 (trojan horse)</strong></td><td>偽裝成無害或有趣程式，下載執行後植入並取得控制權。</td></tr>
+              <tr><td><strong>後門 (back door)</strong></td><td>開發者遺留之秘密入口，或攻擊者透過木馬植入以遙控系統。</td></tr>
+              <tr><td><strong>間諜軟體 (spyware)</strong></td><td>包含<span class="cloze">鍵盤側錄程式、螢幕擷取程式、事件記錄程式</span>，暗中回報資訊。</td></tr>
+              <tr><td><strong>網路釣魚 (phishing)</strong></td><td>透過電郵或偽冒網站誘騙隱私資訊；進階手法為<span class="cloze">網址嫁接</span>。</td></tr>
+              <tr><td><strong>垃圾郵件 (spam)</strong></td><td>經電郵或即時通訊傳來的釣魚郵件或廣告訊息。</td></tr>
+              <tr><td><strong>軟體炸彈 (software bomb)</strong></td><td>依條件觸發：特定時間發作稱<span class="cloze">時間炸彈</span>；特定邏輯觸發稱<span class="cloze">邏輯炸彈</span>。</td></tr>
+              <tr><td><strong>殭屍程式 (zombie)</strong></td><td>命令受感染電腦對其他電腦發動攻擊（常結合 DDoS）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>十大攻擊手法 (10-4)</strong>：偽裝 (spoofing)、竊聽 (sniffing)、暴力攻擊 (brute force)、後門、漏洞入侵、DoS / DDoS（分散式阻斷服務）、惡意程式、無線網路盜連、無線網路攻擊、社交工程 (social engineering)。</p>
+      </div>
+
+      <div class="card">
+        <h2>10-5 加密原理、數位簽章與數位憑證（超核心）</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 680 230" width="650" aria-label="加密與數位簽章流程">
+            <defs>
+              <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <!-- 左：對稱式與非對稱式 -->
+            <rect x="10" y="8" width="315" height="212" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="167" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">加密方式對照 (甲方 → 乙方)</text>
+
+            <text x="24" y="49" font-size="11" font-weight="700" fill="#2563eb">1. 對稱式加密 (秘密金鑰)：加解密共用同一把鑰匙</text>
+            <rect x="24" y="57" width="286" height="32" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="167" y="77" text-anchor="middle" font-size="11" fill="#0f172a">本文 → [秘密金鑰加密] → 密文 → [同把秘密金鑰解密] → 本文</text>
+
+            <text x="24" y="108" font-size="11" font-weight="700" fill="#059669">2. 非對稱式(a) 保密傳送：讓只有乙方看得懂</text>
+            <rect x="24" y="116" width="286" height="32" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
+            <text x="167" y="136" text-anchor="middle" font-size="11" fill="#0f172a">甲方以 [<tspan font-weight="800" fill="#047857">乙方的公鑰</tspan>] 加密 → 乙方以 [<tspan font-weight="800" fill="#047857">乙方的私鑰</tspan>] 解密</text>
+
+            <text x="24" y="167" font-size="11" font-weight="700" fill="#7c3aed">3. 非對稱式(b) 來源證明：證明確實是甲方發的</text>
+            <rect x="24" y="175" width="286" height="32" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+            <text x="167" y="195" text-anchor="middle" font-size="11" fill="#0f172a">甲方以 [<tspan font-weight="800" fill="#6d28d9">甲方的私鑰</tspan>] 加密 → 乙方以 [<tspan font-weight="800" fill="#6d28d9">甲方的公鑰</tspan>] 解密</text>
+
+            <!-- 右：數位簽章雙路驗證 -->
+            <rect x="338" y="8" width="332" height="212" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="504" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">數位簽章 (Digital Signature) 驗證流程</text>
+
+            <rect x="352" y="42" width="60" height="26" rx="5" fill="#fef3c7" stroke="#d97706"/>
+            <text x="382" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">資訊</text>
+            <line x1="382" y1="68" x2="382" y2="86" stroke="#334155" stroke-width="1.5" marker-end="url(#arr10)"/>
+            <rect x="348" y="89" width="76" height="26" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="386" y="106" text-anchor="middle" font-size="10.5" fill="#0f172a">雜湊運算</text>
+            <line x1="424" y1="102" x2="442" y2="102" stroke="#334155" stroke-width="1.5" marker-end="url(#arr10)"/>
+            <rect x="445" y="89" width="46" height="26" rx="5" fill="#fce7f3" stroke="#db2777"/>
+            <text x="468" y="106" text-anchor="middle" font-size="10.5" fill="#0f172a">摘要</text>
+            <line x1="491" y1="102" x2="508" y2="102" stroke="#334155" stroke-width="1.5" marker-end="url(#arr10)"/>
+            <rect x="511" y="84" width="144" height="36" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+            <text x="583" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">甲方的私鑰加密摘要</text>
+            <text x="583" y="114" text-anchor="middle" font-size="10.5" fill="#1e40af">→ 形成「簽署摘要」</text>
+
+            <rect x="422" y="42" width="150" height="26" rx="5" fill="#fef08a" stroke="#ca8a04"/>
+            <text x="497" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">傳送：[資訊 + 簽署摘要]</text>
+            <line x1="412" y1="55" x2="420" y2="55" stroke="#334155" stroke-width="1.5"/>
+
+            <rect x="352" y="138" width="138" height="38" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
+            <text x="421" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">乙方用「甲方的公鑰」</text>
+            <text x="421" y="168" text-anchor="middle" font-size="10.5" fill="#4c1d95">解密簽署摘要 → 摘要A</text>
+
+            <rect x="512" y="138" width="144" height="38" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="584" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">乙方對收到「資訊」</text>
+            <text x="584" y="168" text-anchor="middle" font-size="10.5" fill="#14532d">做雜湊運算 → 摘要B</text>
+
+            <rect x="434" y="186" width="140" height="24" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="504" y="202" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">比對 摘要A == 摘要B ?</text>
+          </svg>
+        </div>
+        <p><strong>數位憑證 (DC, Digital Certificate)</strong>：驗證身分與確認公鑰真偽，包含身分識別與公鑰、憑證序號、有效期限、數位簽章演算法；遵循 <span class="cloze">ITU X.509</span> 標準。</p>
+      </div>
+
+      <div class="card">
+        <h2>10-6 資訊安全措施</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>存取控制與備份復原</h4>
+            <ul class="clean">
+              <li><strong>身份認證三要素</strong>：<span class="cloze">帳戶與密碼</span>、<span class="cloze">持有的物件</span>、<span class="cloze">生物特徵</span>。</li>
+              <li><strong>三種備份</strong>：<span class="cloze">完整備份 (full)</span>、<span class="cloze">差異備份 (differential)</span>、<span class="cloze">漸增備份 (incremental)</span>。</li>
+              <li><strong>災害復原四方案</strong>：緊急方案、備份方案、復原方案、測試方案。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>邊界防護與主動偵測</h4>
+            <ul class="clean">
+              <li><strong>防毒軟體</strong>：被動防治惡意程式（如 PC-cillin、諾頓、卡巴斯基）。</li>
+              <li><strong>防火牆 (firewall)</strong>：依規則過濾封包，分硬體與軟體防火牆。</li>
+              <li><strong>代理人伺服器 (proxy)</strong>：私網與公網之間的中介，兩端存取皆須透過它。</li>
+              <li><strong>入侵偵測系統 (IDS)</strong>：<span class="cloze">主動偵測</span>攻擊（異常統計偵測法、規則偵測法、<span class="cloze">蜜罐 honeypots</span>）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH11 ==================== -->
+    <section class="view-panel" id="view-ch11">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#d97706">CHAPTER 11｜19 頁</span>
+          <h1>電子商務 (Electronic Commerce)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch11" onclick="toggleDone('ch11')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>11-1 ～ 11-3 基礎架構、經營模式與行動商務</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>電子商務基礎 (11-1)</h4>
+            <ul class="clean">
+              <li><strong>四大領域</strong>：資訊科技、商業服務、管理科學、法律政策。</li>
+              <li><strong>六大特點</strong>：無疆界及時間限制、潛在市場大、行銷成本低、自由競爭、速度快、互動佳（典範：亞馬遜）。</li>
+              <li><strong>七大收益模式</strong>：廣告、訂閱、銷售、<span class="cloze">手續費</span>（例：人力銀行）、社群、製造商、經銷商。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>行動商務 (11-3)</h4>
+            <ul class="clean">
+              <li>依對象分：個人服務 (customer service) 與企業服務 (business service)。</li>
+              <li>適合推廣的產品/服務三大特點：<span class="cloze">時效性</span>、<span class="cloze">適地性</span>、<span class="cloze">娛樂性</span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 660 140" width="620" aria-label="電子商務經營模式網路關係">
+            <rect x="35" y="45" width="95" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="82" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">消費者</text>
+
+            <rect x="265" y="45" width="110" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="320" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">企業</text>
+
+            <rect x="520" y="45" width="100" height="44" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <text x="570" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">政府</text>
+
+            <rect x="265" y="106" width="110" height="28" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="320" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">上下游廠商</text>
+
+            <path d="M 60 45 C 55 8, 110 8, 105 45" fill="none" stroke="#0d9488" stroke-width="2"/>
+            <text x="82" y="14" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">C2C (Internet)</text>
+            <text x="82" y="34" text-anchor="middle" font-size="10.5" fill="#475569">例：拍賣網站</text>
+
+            <path d="M 295 45 C 290 8, 350 8, 345 45" fill="none" stroke="#d97706" stroke-width="2"/>
+            <text x="320" y="14" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">企業內部 Intranet</text>
+
+            <line x1="130" y1="67" x2="265" y2="67" stroke="#0d9488" stroke-width="2"/>
+            <text x="197" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B2C</text>
+            <text x="197" y="83" text-anchor="middle" font-size="10.5" fill="#475569">Internet</text>
+
+            <line x1="375" y1="67" x2="520" y2="67" stroke="#0d9488" stroke-width="2"/>
+            <text x="448" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B2G</text>
+            <text x="448" y="83" text-anchor="middle" font-size="10.5" fill="#475569">Internet (電子採購)</text>
+
+            <line x1="320" y1="89" x2="320" y2="106" stroke="#16a34a" stroke-width="2.2"/>
+            <text x="435" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">B2B (Extranet 商際網路)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>11-4 ～ 11-5 電子付款系統與線上交易安全機制</h2>
+        <p>電子商務常見三大問題：缺乏確定性、缺乏便利性、缺乏安全性。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>付款類型</th><th>代表工具</th><th>關鍵重點與課本流程</th></tr></thead>
+            <tbody>
+              <tr><td><strong>現金式</strong></td><td>數位現金</td><td>金融機構發行模擬傳統貨幣；七特點：<span class="cloze">價值性、匿名性、流通性、便利性、安全性、可分性、稽核性</span>。</td></tr>
+              <tr><td><strong>預付式</strong></td><td>智慧卡 / 電子錢包</td><td>智慧卡先付錢儲值再消費；電子錢包為儲存交易記錄之軟體。</td></tr>
+              <tr><td><strong>後付式</strong></td><td>電子支票<br>加密信用卡<br>第三者認證</td><td>
+                <strong>加密信用卡 (8步)</strong>：1.消費者送加密卡號→商店 2.向收單驗證 3.發卡授權 4.商店回報交易完成 5.清算(收單→發卡) 6.收單付款給商店 7.發卡寄帳單 8.消費者繳款。<br>
+                <strong>第三者認證 (6步)</strong>：1.傳送認證帳戶→商店 2.向認證機構查真偽額度 3.機構問消費者是否付款 4.消費者確認 5.機構回傳確認給商店 6.商店通知完成。
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>SSL / TLS (11-5)</h4>
+            <p>確保資訊不被偷窺或竄改完整抵達。IETF 制定 <strong>TLS</strong>（TLS 第一版與 SSLv3 類似且相容，已逐漸取代 SSL）。</p>
+          </div>
+          <div class="mini-card">
+            <h4>SET (Secure Electronic Transaction)</h4>
+            <p>安全線上付款機制，含<strong>六大參與角色</strong>：<span class="cloze">持卡人、網路商店、付款閘道、認證中心、發卡機構、收單機構</span>（認證中心發憑證給持卡人、商店與付款閘道）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH12 ==================== -->
+    <section class="view-panel" id="view-ch12">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#4f46e5">CHAPTER 12｜25 頁</span>
+          <h1>演算法 (Algorithms)</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="ch12" onclick="toggleDone('ch12')">☐ 標記本章已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>12-1 ～ 12-4 演算法條件、構思法與結構表示</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>演算法五大條件 (12-1)</h4>
+            <ul class="clean">
+              <li>① <span class="cloze">輸入 (input)</span>（零個或多個輸入）</li>
+              <li>② <span class="cloze">輸出 (output)</span>（至少一個輸出）</li>
+              <li>③ <span class="cloze">明確性 (definiteness)</span>（步驟清楚無歧義）</li>
+              <li>④ <span class="cloze">有效性 (effectiveness)</span>（可行且可精確執行）</li>
+              <li>⑤ <span class="cloze">有限性 (finiteness)</span>（有限步驟內必須結束）</li>
+            </ul>
+            <p style="margin-top:6px"><strong>經典例題 — 歐幾里德演算法 (GCD)</strong>：設 <code>M</code> 為較大數、<code>N</code> 為較小數；<code>M ÷ N</code> 得餘數 <code>R</code>；若 <code>R == 0</code> 則最大公因數為 <code>N</code>，否則令 <code>M = N, N = R</code> 重複。</p>
+          </div>
+          <div class="mini-card">
+            <h4>構思、三結構與表示方式 (12-2 ～ 12-4)</h4>
+            <ul class="clean">
+              <li><strong>解題四階段</strong>：1.分析問題 → 2.想出演算法 → 3.擬定步驟並寫成程式 → 4.評估精確度與推廣潛力。</li>
+              <li><strong>四構思技巧</strong>：類推法、反推法 (backward)、循序漸進法 (stepwise refinement)、嘗試錯誤法。</li>
+              <li><strong>三大結構</strong>：<span class="cloze">序列 (sequence)</span>、<span class="cloze">決策 (decision)</span>、<span class="cloze">重覆 (repetition)</span>。</li>
+              <li><strong>表示方式</strong>：流程圖 (flowchart，菱形判斷/矩形指令) 與虛擬碼 (pseudocode)。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>12-5 ～ 12-6 反覆、遞迴與五大演算法技巧</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>反覆 (Iteration) — 迴圈寫 <code>n!</code></h4>
+            <pre>int factorial(int n) {
+  int result = 1;
+  if (n == 0) return 1;
+  while (n &gt; 0) {
+    result = result * n;
+    n = n - 1;
+  }
+  return result;
+}</pre>
+          </div>
+          <div class="mini-card">
+            <h4>遞迴 (Recursive) — 個個擊破寫 <code>n!</code></h4>
+            <pre>int factorial(int n) {
+  if (n == 0) return 1;
+  if (n &gt; 0) return (n * factorial(n - 1));
+}</pre>
+            <p><code>n=3</code> 追蹤：<code>f(3)=3×f(2)</code> → <code>2×f(1)</code> → <code>1×f(0)</code> → 終止 <code>f(0)=1</code> → 回傳 <code>1→2→6</code>。</p>
+          </div>
+        </div>
+        <p style="margin-top:10px"><strong>五大演算法技巧 (12-6)</strong>：暴力法 (brute force)、<span class="cloze">個個擊破法 (divide and conquer)</span>、動態規劃法 (dynamic programming)、貪婪法 (greedy method)、<span class="cloze">回溯法 (backtracking，代表例：八皇后問題)</span>。</p>
+      </div>
+
+      <div class="card">
+        <h2>12-7 ～ 12-8 搜尋、排序演算法與互動步進模擬器</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>搜尋演算法 (12-7)</h4>
+            <ul class="clean">
+              <li><strong>循序／線性搜尋 (Sequential Search)</strong>：從頭一筆一筆比對；支援未排序陣列。例：在 <code>[54, 2, 40, 22, 17, 22, 60, 35]</code> 找 <code>22</code>，停在索引 <code>3</code>。</li>
+              <li><strong>非循序搜尋</strong>：如<span class="cloze">二元搜尋 (Binary Search)</span>（須先排序，取 <code>middle = (left+right)/2</code> 折半遞迴縮小範圍）與二元樹搜尋。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>排序演算法 (12-8)</h4>
+            <ul class="clean">
+              <li><strong>兩大目的</strong>：幫助搜尋、在串列中進行比對。</li>
+              <li><strong>插入排序 (Insertion Sort)</strong>：依序取 <code>next = list[i]</code> 插入前方已排序序列。</li>
+              <li><strong>氣泡排序 (Bubble Sort)</strong>：相鄰兩兩比較交換，<code>n</code> 筆資料共 <span class="cloze">n - 1</span> 回合；第 <code>i</code> 回合讓第 <code>i</code> 大元素浮到右側第 <code>i</code> 個位置。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <h3 style="margin-top:0">🧪 互動排序步進模擬器（課本實例：<code>[5, 4, 3, 2, 1]</code> 由小到大）</h3>
+          <div class="pill-tabs" id="sortAlgoTabs">
+            <button class="pill-tab active" data-sort="insertion">插入排序 (Insertion Sort)</button>
+            <button class="pill-tab" data-sort="bubble">氣泡排序 (Bubble Sort)</button>
+          </div>
+          <div class="sort-bars" id="sortBars"></div>
+          <div id="sortDesc" style="text-align:center;font-weight:700;font-size:0.9rem;margin:6px 0 10px"></div>
+          <div class="lab-controls" style="justify-content:center;margin-bottom:0">
+            <button class="btn" onclick="sortStep(-1)">⬅ 上一步</button>
+            <button class="btn btn-primary" onclick="sortStep(1)">下一步 ➡</button>
+            <button class="btn" onclick="sortReset()">↺ 重設起點</button>
+            <span id="sortCounter" style="font-size:0.84rem;color:var(--text-light)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>12-9 分析演算法的複雜度</h2>
+        <p>從<strong>時間複雜度</strong>與<strong>空間複雜度</strong>分析。漸近符號：<span class="cloze">O( ) Big-O 理論上限</span> (f(n) ≤ c·g(n))、<span class="cloze">Ω( ) Omega 理論下限</span> (f(n) ≥ c·g(n))、<span class="cloze">Θ( ) Theta 理論上下限</span> (c₁·g(n) ≤ f(n) ≤ c₂·g(n))。</p>
+
+        <div class="callout ok">
+          <strong>常見時間複雜度大小排序（由快到慢必背）：</strong><br>
+          <span class="mono" style="font-size:0.98rem;font-weight:800">
+            O(1) &lt; O(log<sub>2</sub>n) &lt; O(n) &lt; O(n log<sub>2</sub>n) &lt; O(n<sup>2</sup>) &lt; O(n<sup>3</sup>) &lt; O(2<sup>n</sup>) &lt; O(n!)
+          </span><br>
+          <span style="font-size:0.84rem">常數 &lt; 對數 &lt; 線性 &lt; 對數線性 &lt; 平方 &lt; 立方 &lt; 指數 &lt; 階層</span>
+        </div>
+
+        <p><strong>三種情況分析（以循序搜尋 <code>n</code> 筆資料為例）</strong>：最佳情況 <span class="cloze">O(1)</span>（第 1 筆就找到，比較 1 次）、最差情況 <span class="cloze">O(n)</span>（最後一筆或找不到，比較 n 次）、平均情況 <span class="cloze">O(n)</span>（平均比較 <code>(n+1)/2</code> 次）。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 跨章速查寶典 ==================== -->
+    <section class="view-panel" id="view-cheatsheet">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#10b981">HIGH-YIELD CHEATSHEET</span>
+          <h1>考前 5 分鐘：跨章節易混淆速查總表</h1>
+        </div>
+        <button class="done-toggle" data-done-btn="cheatsheet" onclick="toggleDone('cheatsheet')">☐ 標記本單元已複習</button>
+      </div>
+
+      <div class="card">
+        <h2>1. 「排程演算法」總對照 (Ch06)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>分類</th><th>演算法名稱</th><th>核心規則一句話</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="4"><strong>CPU 排程</strong></td><td>FCFS</td><td>依抵達順序先來先做。</td></tr>
+              <tr><td>SJF</td><td>就緒佇列中所需執行時間最短者先做。</td></tr>
+              <tr><td>Priority</td><td>依優先權高低分配 CPU。</td></tr>
+              <tr><td>Round Robin</td><td>輪流給一個固定時間配額，時間到就讓賢。</td></tr>
+              <tr><td rowspan="5"><strong>磁碟排程</strong></td><td>FCFS</td><td>依工作抵達順序移動，總距離通常最長。</td></tr>
+              <tr><td>SSTF</td><td>每次選離目前讀寫頭最近的磁軌。</td></tr>
+              <tr><td>SCAN / C-SCAN</td><td>SCAN 掃到端點(0或99)後折返處理；C-SCAN 到端點後直接跳回起點同向重掃。</td></tr>
+              <tr><td>LOOK / C-LOOK</td><td>只需移動到「目前請求的最大與最小磁軌」，不需走到 0 或 99 端點。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. 「網路模型與通訊設備」一站對應 (Ch08 &amp; Ch09)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>OSI 七層</th><th>環境劃分</th><th>對應 TCP/IP 4 層</th><th>常見代表協定 / 設備</th></tr></thead>
+            <tbody>
+              <tr><td>7. 應用層 · 6. 表達層 · 5. 會議層</td><td>OSI 環境 (1–7)</td><td>4. 應用層</td><td>HTTP, FTP, DNS, SMTP, POP, Telnet, SNTP*, NNTP / <strong>閘道器</strong>（協定轉換）</td></tr>
+              <tr><td>4. 傳輸層</td><td>OSI 環境</td><td>3. 傳輸層</td><td>TCP（可靠連線）、UDP</td></tr>
+              <tr><td>3. 網路層</td><td>網路環境 (1–3)</td><td>2. 網路層</td><td>IP（Class A~E）/ <strong>路由器</strong>、Layer 3 交換器</td></tr>
+              <tr><td>2. 資料連結層 · 1. 實體層</td><td>網路環境 (1–3)</td><td>1. 連結層</td><td>802.3 Ethernet, 802.5, 802.11 / <strong>橋接器、L2 交換器、中繼器、集線器、數據機</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. 「密碼學與線上交易安全」金鑰＆角色比對 (Ch10 &amp; Ch11)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>技術名詞</th><th>使用什麼金鑰 / 角色？</th><th>主要達成的安全目標</th></tr></thead>
+            <tbody>
+              <tr><td><strong>對稱式加密</strong></td><td>同一把秘密金鑰加密與解密</td><td>保密性（加解密快，但需安全協商鑰匙）</td></tr>
+              <tr><td><strong>非對稱加密 (保密)</strong></td><td>接收方公鑰加密 → 接收方私鑰解密</td><td>保密性（只有接收方解得開）</td></tr>
+              <tr><td><strong>非對稱加密 (簽章)</strong></td><td>發訊方私鑰加密 → 發訊方公鑰解密</td><td>來源證明、不可否認性</td></tr>
+              <tr><td><strong>數位簽章</strong></td><td>雜湊得摘要 → 發訊方私鑰加密摘要；收訊方用公鑰解密並比對重算之雜湊摘要</td><td>來源證明 + 完整性 + 不可否認性</td></tr>
+              <tr><td><strong>數位憑證 (X.509)</strong></td><td>認證中心 (CA) 簽發，綁定身分與公鑰</td><td>確認公開金鑰的真實性</td></tr>
+              <tr><td><strong>SSL / TLS</strong></td><td>傳輸層加密保護（TLS v1 相容 SSLv3）</td><td>確保資料不被偷窺或竄改（HTTPS）</td></tr>
+              <tr><td><strong>SET</strong></td><td>6 角色：持卡人、網路商店、付款閘道、認證中心、發卡機構、收單機構</td><td>完整保障信用卡線上交易與各方隱私</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. 「常見數值範圍 &amp; 複雜度」速記口訣 (Ch09 &amp; Ch12)</h2>
+        <ul class="clean">
+          <li><strong>IPv4 Class 首數</strong>：Class A <code>1~126</code> (遮罩 255.0.0.0，127 保留)、Class B <code>128~191</code> (255.255.0.0)、Class C <code>192~223</code> (255.255.255.0)、Class D <code>224~239</code> (群播)、Class E <code>240~255</code> (實驗)。</li>
+          <li><strong>Big-O 大小</strong>：<code>O(1) &lt; O(log₂n) &lt; O(n) &lt; O(n log₂n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!)</code>。</li>
+          <li><strong>循序搜尋</strong>：最佳 <code>O(1)</code>、平均 <code>(n+1)/2 → O(n)</code>、最差 <code>O(n)</code>；<strong>氣泡排序</strong>比較回合數：<code>n - 1</code> 回合。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== 實戰測驗 ==================== -->
+    <section class="view-panel" id="view-quiz">
+      <div class="chapter-header">
+        <div>
+          <span class="ch-tag" style="background:#ec4899">PRACTICE QUIZ｜42 題精選</span>
+          <h1>實戰模擬測驗（依課本重點設計）</h1>
+        </div>
+        <div class="stat-row" style="margin-top:0">
+          <div class="stat-pill">已答：<strong id="qAnswered">0</strong> / <strong id="qTotal">42</strong></div>
+          <div class="stat-pill">答對：<strong id="qCorrect" style="color:var(--success)">0</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="lab-controls" style="margin-bottom:0">
+          <div class="pill-tabs" id="quizFilterTabs" style="margin-bottom:0">
+            <button class="pill-tab active" data-qch="all">全部 (42題)</button>
+            <button class="pill-tab" data-qch="ch06">Ch06</button>
+            <button class="pill-tab" data-qch="ch07">Ch07</button>
+            <button class="pill-tab" data-qch="ch08">Ch08</button>
+            <button class="pill-tab" data-qch="ch09">Ch09</button>
+            <button class="pill-tab" data-qch="ch10">Ch10</button>
+            <button class="pill-tab" data-qch="ch11">Ch11</button>
+            <button class="pill-tab" data-qch="ch12">Ch12</button>
+            <button class="pill-tab" data-qch="wrong">只看錯題</button>
+          </div>
+          <button class="btn" style="margin-left:auto" onclick="resetQuiz()">↺ 清空重測</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="mobile-bottom-bar" id="mobileBottomBar">
+  <button class="m-bar-btn" id="mPrevBtn" onclick="stepChapter(-1)">⬅ 上一章</button>
+  <button class="m-bar-btn" onclick="toggleSidebar()">☰ 目錄</button>
+  <button class="m-bar-btn" id="mClozeBtn" onclick="toggleClozeMode()">🙈 遮罩</button>
+  <button class="m-bar-btn" id="mNextBtn" onclick="stepChapter(1)">下一章 ➡</button>
+</div>
+
+<script>
+// ========== 狀態管理與導覽 ==========
+const STORAGE_KEY = 'cs_review_ch06_12_v1';
+let appState = {
+  done: {},
+  theme: 'light',
+  quizAnswers: {}
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (saved && typeof saved === 'object') {
+    appState = { ...appState, ...saved };
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', appState.theme);
+  const btn = document.getElementById('themeBtn');
+  btn.textContent = appState.theme === 'dark' ? '☀️ 日間' : '🌙 夜間';
+}
+
+const VIEW_ORDER = ['overview', 'ch06', 'ch07', 'ch08', 'ch09', 'ch10', 'ch11', 'ch12', 'cheatsheet', 'quiz'];
+let currentViewId = 'overview';
+
+function toggleSidebar(forceOpen) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebarBackdrop');
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  bd.classList.toggle('open', open);
+}
+
+function updateMobileNav() {
+  const idx = VIEW_ORDER.indexOf(currentViewId);
+  const prevBtn = document.getElementById('mPrevBtn');
+  const nextBtn = document.getElementById('mNextBtn');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx === -1 || idx >= VIEW_ORDER.length - 1;
+}
+
+function stepChapter(delta) {
+  const idx = VIEW_ORDER.indexOf(currentViewId);
+  const next = idx + delta;
+  if (next >= 0 && next < VIEW_ORDER.length) {
+    goView(VIEW_ORDER[next]);
+  }
+}
+
+function toggleClozeMode() {
+  const on = document.body.classList.toggle('cloze-mode');
+  const topBtn = document.getElementById('clozeBtn');
+  const mBtn = document.getElementById('mClozeBtn');
+  topBtn.classList.toggle('active', on);
+  topBtn.textContent = on ? '👁️ 顯示答案' : '🙈 背誦遮罩';
+  if (mBtn) {
+    mBtn.classList.toggle('active', on);
+    mBtn.textContent = on ? '👁️ 顯示' : '🙈 遮罩';
+  }
+  if (!on) document.querySelectorAll('.cloze.revealed').forEach(c => c.classList.remove('revealed'));
+}
+
+function goView(viewId) {
+  currentViewId = viewId;
+  document.body.classList.remove('show-all');
+  document.getElementById('showAllBtn').classList.remove('active');
+  document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === viewId);
+  });
+  toggleSidebar(false);
+  updateMobileNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => goView(item.dataset.view));
+});
+
+document.getElementById('menuBtn').addEventListener('click', () => toggleSidebar());
+document.getElementById('sidebarBackdrop').addEventListener('click', () => toggleSidebar(false));
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+});
+
+document.getElementById('clozeBtn').addEventListener('click', () => toggleClozeMode());
+
+document.addEventListener('click', (e) => {
+  if (document.body.classList.contains('cloze-mode') && e.target.classList.contains('cloze')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+
+document.getElementById('showAllBtn').addEventListener('click', (e) => {
+  const on = document.body.classList.toggle('show-all');
+  e.currentTarget.classList.toggle('active', on);
+});
+
+// ========== 複習進度追蹤 ==========
+function toggleDone(ch) {
+  appState.done[ch] = !appState.done[ch];
+  saveState();
+  renderProgress();
+}
+
+function renderProgress() {
+  const tracks = Array.from(document.querySelectorAll('.nav-item[data-track="1"]'));
+  let doneCount = 0;
+  tracks.forEach(nav => {
+    const id = nav.dataset.view;
+    const isDone = !!appState.done[id];
+    if (isDone) doneCount++;
+    nav.classList.toggle('done', isDone);
+    const btn = document.querySelector(`[data-done-btn="${id}"]`);
+    if (btn) {
+      btn.classList.toggle('checked', isDone);
+      btn.textContent = isDone ? '☑ 已完成複習' : '☐ 標記本章已複習';
+    }
+  });
+  document.getElementById('progressText').textContent = `${doneCount} / ${tracks.length}`;
+  document.getElementById('progressFill').style.width = `${Math.round((doneCount / tracks.length) * 100)}%`;
+}
+
+// ========== 全文即時搜尋 ==========
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const searchCount = document.getElementById('searchCount');
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  if (!q) {
+    searchResults.classList.remove('open');
+    searchCount.textContent = 'Ctrl+K';
+    return;
+  }
+  const ql = q.toLowerCase();
+  const hits = [];
+  document.querySelectorAll('.view-panel').forEach(sec => {
+    if (sec.id === 'view-quiz' || sec.id === 'view-overview') return;
+    const viewId = sec.id.replace('view-', '');
+    const chTitle = sec.querySelector('h1')?.textContent || viewId;
+    sec.querySelectorAll('.card, .mini-card, tr').forEach(block => {
+      if (block.tagName === 'TR' && block.closest('thead')) return;
+      const txt = block.textContent.replace(/\s+/g, ' ').trim();
+      const idx = txt.toLowerCase().indexOf(ql);
+      if (idx !== -1 && hits.length < 30) {
+        const start = Math.max(0, idx - 22);
+        const end = Math.min(txt.length, idx + q.length + 38);
+        const snippet = (start > 0 ? '…' : '') + txt.slice(start, end) + (end < txt.length ? '…' : '');
+        hits.push({ viewId, chTitle, snippet, el: block });
+      }
+    });
+  });
+
+  // 去重避免父子卡片重複命中太多
+  const uniqueHits = [];
+  const seenText = new Set();
+  for (const h of hits) {
+    if (!seenText.has(h.snippet)) {
+      seenText.add(h.snippet);
+      uniqueHits.push(h);
+    }
+  }
+  searchCount.textContent = `${uniqueHits.length} 筆`;
+  if (uniqueHits.length === 0) {
+    searchResults.innerHTML = `<div class="search-hit">找不到「${escapeHtml(q)}」相關內容</div>`;
+  } else {
+    searchResults.innerHTML = uniqueHits.slice(0, 15).map((h, i) => `
+      <div class="search-hit" data-hit="${i}">
+        <div class="search-hit-ch">${escapeHtml(h.chTitle)}</div>
+        <div>${escapeHtml(h.snippet)}</div>
+      </div>
+    `).join('');
+    searchResults.querySelectorAll('.search-hit').forEach(el => {
+      el.addEventListener('click', () => {
+        const h = uniqueHits[Number(el.dataset.hit)];
+        goView(h.viewId);
+        searchResults.classList.remove('open');
+        setTimeout(() => {
+          h.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          h.el.style.outline = '2.5px solid var(--warning)';
+          setTimeout(() => h.el.style.outline = '', 1800);
+        }, 120);
+      });
+    });
+  }
+  searchResults.classList.add('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-box')) searchResults.classList.remove('open');
+});
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+// ========== Ch06 互動磁碟排程模擬器 ==========
+let currentDiskAlgo = 'FCFS';
+let cscanDynamicMode = false;
+
+function loadCscanPreset() {
+  cscanDynamicMode = true;
+  document.getElementById('diskStart').value = 25;
+  document.getElementById('diskQueue').value = '50, 85, 27, 66, 9, 68, 32, 42';
+  document.getElementById('diskDir').value = 'up';
+  currentDiskAlgo = 'CSCAN';
+  document.querySelectorAll('#diskAlgoTabs .pill-tab').forEach(t => t.classList.toggle('active', t.dataset.algo === 'CSCAN'));
+  renderDiskSim();
+}
+
+function resetDiskPreset() {
+  cscanDynamicMode = false;
+  document.getElementById('diskStart').value = 25;
+  document.getElementById('diskQueue').value = '50, 85, 27, 66, 9, 68, 32, 42';
+  document.getElementById('diskDir').value = 'down';
+  currentDiskAlgo = 'FCFS';
+  document.querySelectorAll('#diskAlgoTabs .pill-tab').forEach(t => t.classList.toggle('active', t.dataset.algo === 'FCFS'));
+  renderDiskSim();
+}
+
+function calcDiskOrder(algo, start, reqs, dir) {
+  const minT = 0, maxT = 99;
+  if (cscanDynamicMode && (algo === 'CSCAN' || algo === 'SCAN')) {
+    const seq = algo === 'CSCAN'
+      ? [25, 27, 32, 42, 50, 66, 68, 85, 99, 0, 9, 38, 59, 73]
+      : [25, 27, 32, 42, 50, 66, 68, 85, 99, 73, 59, 38, 9, 0];
+    let total = 0;
+    for (let i = 1; i < seq.length; i++) total += Math.abs(seq[i] - seq[i - 1]);
+    return { seq, total, note: '課本第43頁動態範例：移動至 85→99 途中新進 73, 59, 38' };
+  }
+  const seq = [start];
+  if (algo === 'FCFS') {
+    seq.push(...reqs);
+  } else if (algo === 'SSTF') {
+    const pool = [...reqs];
+    let cur = start;
+    while (pool.length) {
+      let bestIdx = 0;
+      for (let i = 1; i < pool.length; i++) {
+        if (Math.abs(pool[i] - cur) < Math.abs(pool[bestIdx] - cur)) bestIdx = i;
+      }
+      cur = pool.splice(bestIdx, 1)[0];
+      seq.push(cur);
+    }
+  } else {
+    const lower = reqs.filter(x => x < start).sort((a, b) => b - a);
+    const upper = reqs.filter(x => x >= start).sort((a, b) => a - b);
+    if (algo === 'SCAN') {
+      if (dir === 'down') {
+        seq.push(...lower, minT, ...upper, maxT);
+      } else {
+        seq.push(...upper, maxT, ...lower, minT);
+      }
+    } else if (algo === 'CSCAN') {
+      if (dir === 'up') {
+        seq.push(...upper, maxT, minT, ...lower.slice().reverse());
+      } else {
+        seq.push(...lower, minT, maxT, ...upper.slice().reverse());
+      }
+    } else if (algo === 'LOOK') {
+      if (dir === 'down') {
+        seq.push(...lower, ...upper);
+      } else {
+        seq.push(...upper, ...lower);
+      }
+    } else if (algo === 'CLOOK') {
+      if (dir === 'up') {
+        seq.push(...upper, ...lower.slice().reverse());
+      } else {
+        seq.push(...lower, ...upper.slice().reverse());
+      }
+    }
+  }
+  let total = 0;
+  for (let i = 1; i < seq.length; i++) total += Math.abs(seq[i] - seq[i - 1]);
+  return { seq, total };
+}
+
+function renderDiskSim() {
+  const start = Math.max(0, Math.min(99, parseInt(document.getElementById('diskStart').value, 10) || 25));
+  const raw = document.getElementById('diskQueue').value;
+  const reqs = raw.split(/[,\s]+/).map(n => parseInt(n, 10)).filter(n => !isNaN(n) && n >= 0 && n <= 99);
+  const dir = document.getElementById('diskDir').value;
+  const { seq, total, note } = calcDiskOrder(currentDiskAlgo, start, reqs, dir);
+
+  const svg = document.getElementById('diskSvg');
+  const padL = 36, padR = 24, padT = 26, padB = 18;
+  const w = 680 - padL - padR;
+  const h = 220 - padT - padB;
+  const xOf = v => padL + (v / 99) * w;
+  const yOf = i => padT + (seq.length > 1 ? (i / (seq.length - 1)) * h : 0);
+
+  let html = `<line x1="${padL}" y1="${padT}" x2="${padL + w}" y2="${padT}" stroke="#94a3b8" stroke-width="1.5"/>`;
+  [0, 9, 25, 42, 50, 68, 85, 99].forEach(t => {
+    const x = xOf(t);
+    html += `<line x1="${x}" y1="${padT - 5}" x2="${x}" y2="${padT + h}" stroke="#cbd5e1" stroke-dasharray="3 3"/>`;
+    html += `<text x="${x}" y="16" text-anchor="middle" font-size="10.5" fill="#64748b">${t}</text>`;
+  });
+  let pts = seq.map((v, i) => `${xOf(v)},${yOf(i)}`).join(' ');
+  html += `<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="${pts}"/>`;
+  seq.forEach((v, i) => {
+    const cx = xOf(v), cy = yOf(i);
+    const fill = i === 0 ? '#16a34a' : '#2563eb';
+    html += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${fill}" stroke="#fff" stroke-width="1.2"/>`;
+    html += `<text x="${cx + (v > 88 ? -16 : 8)}" y="${cy + 3}" font-size="10.5" font-weight="700" fill="#0f172a">${v}</text>`;
+  });
+  svg.innerHTML = html;
+
+  document.getElementById('diskStats').innerHTML = `
+    <div class="stat-pill">演算法：<strong>${currentDiskAlgo}</strong></div>
+    <div class="stat-pill">總移動磁軌數：<strong>${total}</strong></div>
+    <div class="stat-pill" style="flex:1">處理順序：<code>${seq.join(' → ')}</code>${note ? `<div style="margin-top:4px;font-size:0.8rem;color:var(--primary)">${note}（切換 SCAN / C-SCAN 可比較差異）</div>` : ''}</div>
+  `;
+}
+
+document.querySelectorAll('#diskAlgoTabs .pill-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    currentDiskAlgo = tab.dataset.algo;
+    if (currentDiskAlgo !== 'CSCAN' && currentDiskAlgo !== 'SCAN') {
+      cscanDynamicMode = false;
+    }
+    document.querySelectorAll('#diskAlgoTabs .pill-tab').forEach(t => t.classList.toggle('active', t === tab));
+    renderDiskSim();
+  });
+});
+['diskStart', 'diskQueue', 'diskDir'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    cscanDynamicMode = false;
+    renderDiskSim();
+  });
+});
+
+// ========== Ch09 IPv4 檢測器 ==========
+function setIp(ip) {
+  document.getElementById('ipInput').value = ip;
+  renderIpCheck();
+}
+function renderIpCheck() {
+  const val = document.getElementById('ipInput').value.trim();
+  const out = document.getElementById('ipResult');
+  const parts = val.split('.');
+  if (parts.length !== 4 || parts.some(p => !/^\d+$/.test(p) || Number(p) < 0 || Number(p) > 255)) {
+    out.innerHTML = `<span style="color:var(--danger);font-weight:700">請輸入合法的 IPv4 格式（四組 0～255 整數，以小數點分隔）</span>`;
+    return;
+  }
+  const nums = parts.map(Number);
+  const bins = nums.map(n => n.toString(2).padStart(8, '0'));
+  const first = nums[0];
+  let cls = '', mask = '-', net = '-', host = '-', note = '';
+  if (first === 0) { cls = '保留位址 (0.0.0.0)'; }
+  else if (first === 127) { cls = '保留位址 (127.0.0.0 本機迴路)'; }
+  else if (first >= 1 && first <= 126) { cls = 'Class A (0...)'; mask = '255.0.0.0'; net = '126 (2^7 - 2)'; host = '16,777,214 (2^24 - 2)'; }
+  else if (first >= 128 && first <= 191) { cls = 'Class B (10...)'; mask = '255.255.0.0'; net = '16,384 (2^14)'; host = '65,534 (2^16 - 2)'; }
+  else if (first >= 192 && first <= 223) { cls = 'Class C (110...)'; mask = '255.255.255.0'; net = '2,097,152 (2^21)'; host = '254 (2^8 - 2)'; }
+  else if (first >= 224 && first <= 239) { cls = 'Class D (1110...)'; note = '群播位址 (Multicast)'; }
+  else { cls = 'Class E (1111...)'; note = '實驗性網路'; }
+
+  out.innerHTML = `
+    <div>二進位表示：<code>${bins.join(' . ')}</code></div>
+    <div style="margin-top:6px">判定等級：<strong>${cls}</strong> ${note ? `｜${note}` : `｜預設遮罩：<code>${mask}</code> ｜網路數：${net} ｜主機數：${host}`}</div>
+  `;
+}
+document.getElementById('ipInput').addEventListener('input', renderIpCheck);
+
+// ========== Ch12 互動排序模擬器 ==========
+const sortFrames = {
+  insertion: [
+    { arr: [5, 4, 3, 2, 1], act: [], done: [0], desc: '初始狀態：list = [5, 4, 3, 2, 1]，第 0 個元素視為已排序。' },
+    { arr: [4, 5, 3, 2, 1], act: [0, 1], done: [0, 1], desc: 'i=1, next=4：與 5 比較後插入前方 → [4, 5, 3, 2, 1]' },
+    { arr: [3, 4, 5, 2, 1], act: [0, 1, 2], done: [0, 1, 2], desc: 'i=2, next=3：依序右移 5、4 後插入索引 0 → [3, 4, 5, 2, 1]' },
+    { arr: [2, 3, 4, 5, 1], act: [0, 1, 2, 3], done: [0, 1, 2, 3], desc: 'i=3, next=2：依序右移 5、4、3 後插入索引 0 → [2, 3, 4, 5, 1]' },
+    { arr: [1, 2, 3, 4, 5], act: [], done: [0, 1, 2, 3, 4], desc: 'i=4, next=1：全部右移後插入最前方，排序完畢！' }
+  ],
+  bubble: [
+    { arr: [5, 4, 3, 2, 1], act: [], done: [], desc: '初始狀態：[5, 4, 3, 2, 1]，共有 n-1 = 4 個回合。' },
+    { arr: [4, 3, 2, 1, 5], act: [0,1,2,3,4], done: [4], desc: '第 1 回合 (i=4)：5 一路兩兩交換浮到最右邊 → [4, 3, 2, 1, 5]' },
+    { arr: [3, 2, 1, 4, 5], act: [0,1,2,3], done: [3,4], desc: '第 2 回合 (i=3)：4 兩兩交換浮到倒數第 2 位 → [3, 2, 1, 4, 5]' },
+    { arr: [2, 1, 3, 4, 5], act: [0,1,2], done: [2,3,4], desc: '第 3 回合 (i=2)：3 兩兩交換浮到倒數第 3 位 → [2, 1, 3, 4, 5]' },
+    { arr: [1, 2, 3, 4, 5], act: [], done: [0,1,2,3,4], desc: '第 4 回合 (i=1)：2 與 1 交換，排序完畢！' }
+  ]
+};
+let curSortAlgo = 'insertion';
+let curSortIdx = 0;
+
+function renderSortSim() {
+  const frames = sortFrames[curSortAlgo];
+  const f = frames[curSortIdx];
+  const bars = document.getElementById('sortBars');
+  bars.innerHTML = f.arr.map((v, idx) => {
+    const cls = f.done.includes(idx) ? 'sorted' : (f.act.includes(idx) ? 'active' : '');
+    return `<div class="sort-bar ${cls}" style="height:${34 + v * 17}px">${v}</div>`;
+  }).join('');
+  document.getElementById('sortDesc').textContent = f.desc;
+  document.getElementById('sortCounter').textContent = `步驟 ${curSortIdx + 1} / ${frames.length}`;
+}
+function sortStep(delta) {
+  const len = sortFrames[curSortAlgo].length;
+  curSortIdx = Math.max(0, Math.min(len - 1, curSortIdx + delta));
+  renderSortSim();
+}
+function sortReset() { curSortIdx = 0; renderSortSim(); }
+document.querySelectorAll('#sortAlgoTabs .pill-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    curSortAlgo = tab.dataset.sort;
+    curSortIdx = 0;
+    document.querySelectorAll('#sortAlgoTabs .pill-tab').forEach(t => t.classList.toggle('active', t === tab));
+    renderSortSim();
+  });
+});
+
+// ========== 42題實戰模擬測驗題庫 (每章6題) ==========
+const QUIZ_BANK = [
+  // Ch06 (6題)
+  { id: 1, ch: 'ch06', q: '在作業系統的階層架構中，真正負責協調與控制各處理程式、維持系統正常運作的核心程式稱為什麼？', opts: ['公用程式 (Utility)', '核心 / 監督程式 (Kernel / Supervisor)', '橫向應用軟體', '組譯程式 (Assembler)'], ans: 1, exp: 'Ch06 6-4：負責協調與控制資源處理程式並維持系統正常運作的程式稱為核心 (kernel) 或監督程式 (supervisor program)。' },
+  { id: 2, ch: 'ch06', q: '在記憶體管理中，「固定分割法」與「動態分割法」分別容易產生哪種碎片問題？', opts: ['皆為內部碎片', '皆為外部碎片', '固定分割法產生內部碎片；動態分割法產生外部碎片', '固定分割法產生外部碎片；動態分割法產生內部碎片'], ans: 2, exp: 'Ch06 6-8：固定分割區因程式小於分割區剩餘空間產生「內部碎片」；動態分割法反覆配置釋放後，空餘空間不連續則產生「外部碎片」。' },
+  { id: 3, ch: 'ch06', q: '需求分頁法中，分頁表記錄了「有效／無效位元」(V / i)。若某分頁標記為「i (invalid)」，代表什麼意義？', opts: ['該分頁資料已損毀', '該分頁尚未載入主記憶體，仍留在磁碟的虛擬記憶體中', '該分頁正在被 CPU 執行中', '該分頁已被作業系統永久刪除'], ans: 1, exp: 'Ch06 6-8-7：V (valid) 代表分頁已載入主記憶體頁框；i (invalid) 代表該分頁目前仍留在磁碟中。' },
+  { id: 4, ch: 'ch06', q: '根據「行程五種狀態圖」，當一個處於「等待中」的行程完成了輸出入動作並取得資源後，下一個狀態會轉換到哪裡？', opts: ['直接進入「執行中」', '回到「就緒」狀態排隊等待 CPU', '回到「建立」狀態', '直接進入「結束」狀態'], ans: 1, exp: 'Ch06 6-9-1：等待中 →（輸出入完成或已取得資源）→ 就緒；必須等 CPU 排程到才能再進入「執行中」。' },
+  { id: 5, ch: 'ch06', q: '磁碟起始位於磁軌 25，工作佇列為 [50, 85, 27, 66, 9, 68, 32, 42]（磁軌 0~99）。若採「SSTF（搜尋時間最短先做）」，前三個處理的磁軌順序為何？', opts: ['50, 85, 27', '27, 32, 42', '9, 27, 32', '32, 27, 9'], ans: 1, exp: 'Ch06 6-10：SSTF 每次選距離目前讀寫頭最近的工作。從 25 出發最近是 27(距離2) → 32(距離5) → 42(距離10)。' },
+  { id: 6, ch: 'ch06', q: '下列哪一種磁碟排程演算法讓讀寫頭只需移動到「目前工作編號最大與最小的位置」即可，不必走到磁碟兩端盡頭？', opts: ['FCFS', 'SCAN', 'C-SCAN', 'LOOK / C-LOOK'], ans: 3, exp: 'Ch06 6-10：LOOK 與 C-LOOK 從 SCAN / C-SCAN 演變而來，只需移動到目前待處理工作的最大與最小磁軌編號即可折返或循環。' },
+
+  // Ch07 (6題)
+  { id: 7, ch: 'ch07', q: '下列哪一組程式語言世代屬於「機器相關語言」，不具有可攜性？', opts: ['第一代機器語言與第二代組合語言', '第二代組合語言與第三代高階語言', '第三代高階語言與第四代超高階語言', '第四代與第五代自然語言'], ans: 0, exp: 'Ch07 7-1：機器語言與組合語言皆屬於機器相關語言，換不同硬體平台即無法直接通用（不具可攜性）。' },
+  { id: 8, ch: 'ch07', q: '編譯程式 (Compiler) 主要由哪三個部分所組成？', opts: ['組譯器、除錯器、載入器', '分析程式 (scanner)、剖析程式 (parser)、目的碼產生程式 (code generator)', '編輯器、巨集器、連結器', '直譯器、編譯器、模擬器'], ans: 1, exp: 'Ch07 投影片 p.28：編譯程式主要由分析程式 (scanner)、剖析程式 (parser) 及目的碼產生程式 (code generator) 三者組成。' },
+  { id: 9, ch: 'ch07', q: '關於直譯程式 (Interpreter) 與編譯程式 (Compiler) 的差異，下列敘述何者正確？', opts: ['直譯程式會先產生完整目的碼再交由載入程式執行', '直譯程式不做語法分析', '直譯程式不會產生目的碼，而是每翻譯一行敘述就立刻執行該敘述', '編譯程式完全不需載入程式即可執行目的碼'], ans: 2, exp: 'Ch07 p.28：直譯程式一樣會做語法分析與語意剖析，但不會產生目的碼，而是逐行翻譯並立刻執行。' },
+  { id: 10, ch: 'ch07', q: '下列程式語言與其所屬程式典範 (Paradigm) 的配對，何者正確？', opts: ['PROLOG — 函數式語言', 'LISP、Scheme — 邏輯式語言', 'C、FORTRAN、COBOL — 命令式語言', 'Java、SmallTalk — 邏輯式語言'], ans: 2, exp: 'Ch07 7-2：命令式代表有 FORTRAN、BASIC、COBOL、Pascal、Ada、C；函數式有 LISP/ML/Scheme；邏輯式首推 PROLOG；物件導向有 Simula/SmallTalk/C++/Java/C#。' },
+  { id: 11, ch: 'ch07', q: '在 Java/C 類型的資料型別中，下列整數型別佔用記憶體空間由小到大的正確順序為何？', opts: ['short → byte → int → long', 'byte → short → int → long', 'int → byte → short → long', 'byte → int → short → long'], ans: 1, exp: 'Ch07 7-3-1：課本階層圖顯示整數為 byte → short → int → long（每次放大為兩倍）。' },
+  { id: 12, ch: 'ch07', q: '若主程式設定 x=1, y=100，分別呼叫傳值呼叫 swap(x, y) 與傳址呼叫 swap(&x, &y)（兩者內部皆互換參數值），各自印出 x, y 的結果為何？', opts: ['皆印出 100 1', '皆印出 1 100', '傳值呼叫印出 1 100；傳址呼叫印出 100 1', '傳值呼叫印出 100 1；傳址呼叫印出 1 100'], ans: 2, exp: 'Ch07 p.37-38：傳值呼叫只複製數值不影響原變數，印出 1 100；傳址呼叫傳入位址並透過指標交換，原變數互換印出 100 1。' },
+
+  // Ch08 (6題)
+  { id: 13, ch: 'ch08', q: '在 OSI 七層參考模型中，哪幾層合稱為「網路環境 (network environment)」？', opts: ['第 1～3 層（實體層、資料連結層、網路層）', '第 4～7 層', '第 1～7 層全部', '僅第 3～4 層'], ans: 0, exp: 'Ch08 8-5 圖示：第 1～3 層屬「網路環境」，第 1～7 層屬「OSI 環境」。' },
+  { id: 14, ch: 'ch08', q: '某公司希望任兩台電腦之間都有獨立傳輸線相連以達到最高容錯與可靠度，應選擇哪一種網路拓樸？', opts: ['匯流排拓樸 (Bus)', '星狀拓樸 (Star)', '環狀拓樸 (Ring)', '網狀拓樸 (Mesh)'], ans: 3, exp: 'Ch08 8-6：網狀拓樸在任兩節點間都有獨立連線，可靠度最高但線材成本與佈線複雜度也最高。' },
+  { id: 15, ch: 'ch08', q: '若要連接兩個「不同通訊協定」的區域或廣域網路並進行協定轉換（例如連接 SNA 與一般區域網路），應使用哪種網路設備？', opts: ['中繼器 (Repeater)', '集線器 (Hub)', '橋接器 (Bridge)', '閘道器 (Gateway)'], ans: 3, exp: 'Ch08 8-8：閘道器 (Gateway) 可連接多個 LAN/WAN 並轉換不同的通訊協定。' },
+  { id: 16, ch: 'ch08', q: '下列哪一種區域網路標準採用「CSMA/CD」方式避免並偵測資料碰撞？', opts: ['IEEE 802.3 (乙太網路)', 'IEEE 802.5 (記號環)', 'FDDI', 'IEEE 802.15.1 (藍牙)'], ans: 0, exp: 'Ch08 8-9：IEEE 802.3 乙太網路採用 CSMA/CD（先聽再送、邊送邊聽、碰撞隨機等待重送）；802.5 則採記號通行法無碰撞。' },
+  { id: 17, ch: 'ch08', q: '依據課本表 7.6，下列哪個 IEEE 802.11 無線網路標準工作在 5GHz 頻段、最高傳輸速率為 54 Mbps、傳輸距離約 50 公尺？', opts: ['802.11b', '802.11a', '802.11g', '802.11'], ans: 1, exp: 'Ch08 表 7.6：802.11a 為 5GHz / 6~54Mbps / 50 公尺；802.11g 為 2.4GHz / 6~54Mbps / 100 公尺。' },
+  { id: 18, ch: 'ch08', q: '下列哪一種無線網路標準對應「藍牙 (Bluetooth)」與「WiMAX」？', opts: ['802.11 與 802.3', '802.15.1 與 802.16', '802.15.4 與 802.5', '802.16 與 802.15.1'], ans: 1, exp: 'Ch08 8-10：藍牙為 IEEE 802.15.1、ZigBee 為 802.15.4、WiMAX 為 IEEE 802.16。' },
+
+  // Ch09 (6題)
+  { id: 19, ch: 'ch09', q: '根據課本表 9.1「有線上網的方式」，下列哪一種連網技術的頻寬分配屬於「共享頻寬」而非獨自使用？', opts: ['市話撥接', 'ADSL', 'FTTx', 'Cable Modem'], ans: 3, exp: 'Ch09 表 9.1：市話撥接、ADSL、FTTx 皆為獨自使用頻寬，唯獨採用同軸纜線 (HFC) 的 Cable Modem 屬「共享頻寬」。' },
+  { id: 20, ch: 'ch09', q: '在 TCP/IP 四層參考模型中，「應用層」相當於 OSI 參考模型的哪幾層？', opts: ['僅第 7 層', '第 5～7 層（會議、表達、應用層）', '第 1～2 層', '第 3～4 層'], ans: 1, exp: 'Ch09 9-4 對照圖：TCP/IP 應用層對應 OSI 第 5~7 層；傳輸層對應第 4 層；網路層對應第 3 層；連結層對應第 1~2 層。' },
+  { id: 21, ch: 'ch09', q: 'IP 位址 140.112.30.22 屬於哪一個網路等級？其預設子網路遮罩為何？', opts: ['Class A，255.0.0.0', 'Class B，255.255.0.0', 'Class C，255.255.255.0', 'Class D，群播位址'], ans: 1, exp: 'Ch09 9-5-1：第一個數字 140 落在 128～191 範圍（二進位 10 開頭），屬於 Class B，預設遮罩為 255.255.0.0。' },
+  { id: 22, ch: 'ch09', q: '下列何者為 Class C IPv4 網路位址的第一組十進位數字範圍與每個網路可用主機數？', opts: ['1～126；16,777,214 台', '128～191；65,534 台', '192～223；254 台', '224～239；群播'], ans: 2, exp: 'Ch09 9-5-1：Class C 位元開頭 110，第一組數字 192～223，遮罩 255.255.255.0，主機數為 2^8 - 2 = 254 台。' },
+  { id: 23, ch: 'ch09', q: '關於 URI 與 URL 的關係，以及標準網址格式順序，下列何者正確？', opts: ['URI 是 URL 的子集', 'URL 是 URI 的子集，格式為「通訊協定://伺服器名稱[:通訊埠]/資料夾/文件名稱」', 'file:/// 代表遠端登入服務', 'mailto: 用來存取本機磁碟檔案'], ans: 1, exp: 'Ch09 9-5-3：URL 是 URI 的子集；file:/// 存取本機磁碟檔案；mailto: 傳送電子郵件。' },
+  { id: 24, ch: 'ch09', q: '下列何者「不屬於」Web 2.0（與 Web 1.0 相對）的特徵？', opts: ['使用者即生產者、集體智慧', '商業模式以「提供服務」為主', '社群模式為部落格與微網誌', '架構為主從式、由網頁設計者主導、販售產品為主'], ans: 3, exp: 'Ch09 表 8.6：主從式架構、專家/設計者生產、販售產品為主屬於 Web 1.0 特徵。' },
+
+  // Ch10 (6題)
+  { id: 25, ch: 'ch10', q: '根據 ITU-T X.800 OSI 安全架構，攻擊者單純「偷窺訊息」而不修改傳輸內容，屬於哪一種安全攻擊？', opts: ['主動式攻擊 (active attacks)', '被動式攻擊 (passive attacks)', '阻斷服務攻擊 (DoS)', '邏輯炸彈'], ans: 1, exp: 'Ch10 10-1-1 圖示：主動式攻擊會攔截並竄改訊息；被動式攻擊則是偷窺訊息。' },
+  { id: 26, ch: 'ch10', q: '下列哪一種惡意程式「不需依附於檔案或開機磁區」，會直接透過網路自我複製到其他電腦？', opts: ['電腦病毒 (virus)', '蠕蟲 (worm)', '時間炸彈 (time bomb)', '間諜軟體 (spyware)'], ans: 1, exp: 'Ch10 10-3 表格：病毒依附檔案或開機磁區；蠕蟲則是透過網路自我複製到其他電腦。' },
+  { id: 27, ch: 'ch10', q: '甲方向乙方傳送機密訊息時，採用「非對稱式加密」以確保「只有乙方能解密閱讀」，甲方應該用哪一把鑰匙加密？', opts: ['甲方的公鑰', '甲方的私鑰', '乙方的公鑰', '乙方的私鑰'], ans: 2, exp: 'Ch10 10-5-2 圖(a)：保密傳送時，甲方以「乙方的公鑰」加密，抵達後只有擁有對應「乙方私鑰」的乙方才能解密。' },
+  { id: 28, ch: 'ch10', q: '在「數位簽章」的驗證過程中，甲方如何產生簽署摘要？乙方又用哪一把鑰匙解密比對？', opts: ['甲方用甲方私鑰加密摘要；乙方用甲方公鑰解密並與重算的雜湊摘要比對', '甲方用乙方公鑰加密摘要；乙方用乙方私鑰解密', '甲方用秘密金鑰加密；乙方用同一把秘密金鑰解密', '甲方用甲方公鑰加密；乙方用甲方私鑰解密'], ans: 0, exp: 'Ch10 10-5-3 圖示：甲方將資訊做雜湊得摘要後，以「甲方私鑰」加密為簽署摘要；乙方用「甲方公鑰」解密，再與自己計算的雜湊摘要比對。' },
+  { id: 29, ch: 'ch10', q: '用來驗證使用者身分與確認公開金鑰真實性的「數位憑證 (DC)」，其格式與內容是遵循 ITU 建議的哪一個標準？', opts: ['X.25', 'X.800', 'X.509', 'IEEE 802.11'], ans: 2, exp: 'Ch10 10-5-4：數位憑證遵循 ITU 所建議的 X.509 標準；X.800 是 OSI 安全架構。' },
+  { id: 30, ch: 'ch10', q: '相較於防火牆與防毒軟體屬被動阻擋，下列哪一種系統會使用異常統計偵測、規則偵測或蜜罐 (honeypots)「主動偵測」網路攻擊？', opts: ['代理人伺服器 (Proxy)', '入侵偵測系統 (IDS)', '差異備份系統', '硬體防火牆'], ans: 1, exp: 'Ch10 10-6-6：入侵偵測系統 (IDS) 主動偵測網路攻擊，常用異常統計偵測法、規則偵測法與蜜罐。' },
+
+  // Ch11 (6題)
+  { id: 31, ch: 'ch11', q: '下列哪一種電子商務經營模式是「企業與上下游廠商之間」透過 Extranet 進行交易、管理供應商與庫存物流？', opts: ['B2C', 'B2B', 'C2C', 'B2G'], ans: 1, exp: 'Ch11 11-2-2 與 p.10 圖示：B2B 供給者與消費者均為企業，透過 Extranet 與上下游廠商連結。' },
+  { id: 32, ch: 'ch11', q: '適合推廣至「行動商務」的產品或服務，課本指出應該具備哪三個主要特點？', opts: ['高價性、複雜性、保密性', '時效性、適地性、娛樂性', '匿名性、可分性、稽核性', '完整性、不可否認性、可用性'], ans: 1, exp: 'Ch11 11-3：行動商務適合具備「時效性、適地性、娛樂性」之產品或服務（匿名/可分/稽核是現金式電子付款特點）。' },
+  { id: 33, ch: 'ch11', q: '「人力銀行」網站的主要收益來源，屬於課本 11-1-3 列舉的哪一種收益模式？', opts: ['製造商模式', '手續費收益模式', '經銷商模式', '訂閱收益模式'], ans: 1, exp: 'Ch11 11-1-3 投影片註記：「人力銀行的收益模式主要來自手續費」。' },
+  { id: 34, ch: 'ch11', q: '下列何者屬於「預付式」電子付款系統？', opts: ['電子支票與加密信用卡', '智慧卡 (smart card) 與電子錢包 (digital wallet)', '數位現金', '第三者認證後付系統'], ans: 1, exp: 'Ch11 11-4-2：預付式包含智慧卡（預先儲值）與電子錢包；現金式為數位現金；後付式為電子支票、加密信用卡、第三者認證。' },
+  { id: 35, ch: 'ch11', q: '在「加密信用卡」線上付款流程（8 步驟）中，網路商店收到消費者的加密信用卡後，是向哪一個單位進行驗證？', opts: ['認證中心', '收單機構', '發卡機構（直接連線）', '第三者認證機構'], ans: 1, exp: 'Ch11 p.18 圖示：1.消費者傳加密信用卡→網路商店 2.網路商店→收單機構「驗證信用卡」 3.收單機構↔發卡機構「驗證授權」。' },
+  { id: 36, ch: 'ch11', q: '在安全的線上付款機制 SET (Secure Electronic Transaction) 中，課本圖示不包含下列哪一個參與角色？', opts: ['持卡人與網路商店', '付款閘道與認證中心', '發卡機構與收單機構', '代理人伺服器 (Proxy Server)'], ans: 3, exp: 'Ch11 11-5：SET 包含六大角色：持卡人、網路商店、付款閘道、認證中心、發卡機構、收單機構。' },
+
+  // Ch12 (6題)
+  { id: 37, ch: 'ch12', q: '演算法必須符合五大條件，不包含下列哪一項？', opts: ['輸入 (input) 與輸出 (output)', '明確性 (definiteness)', '有效性 (effectiveness) 與有限性 (finiteness)', '視覺化 (visualization)'], ans: 3, exp: 'Ch12 12-1：五大條件為輸入、輸出、明確性、有效性、有限性。' },
+  { id: 38, ch: 'ch12', q: '課本提及「八皇后問題」最適合使用下列哪一種演算法技巧作為範例來求解？', opts: ['回溯法 (backtracking)', '貪婪法 (greedy method)', '動態規劃法 (dynamic programming)', '循序搜尋法'], ans: 0, exp: 'Ch12 12-6：課本以「八皇后問題」作為回溯法 (backtracking) 的代表範例。' },
+  { id: 39, ch: 'ch12', q: '運用「歐幾里德演算法」求兩正整數 M=48、N=18 的最大公因數，經過幾次除法求餘數後得到 R=0 並輸出答案 6？', opts: ['1 次', '2 次', '3 次', '4 次'], ans: 2, exp: 'Ch12 p.18：第1次 48÷18 餘 R=12；第2次 18÷12 餘 R=6；第3次 12÷6 餘 R=0 → GCD = 6。' },
+  { id: 40, ch: 'ch12', q: '將未排序陣列 [5, 4, 3, 2, 1] 使用「氣泡排序法」由小到大排序，請問共需要幾個回合？第一回合結束後陣列為何？', opts: ['5 回合；[4, 3, 2, 1, 5]', '4 回合；[4, 3, 2, 1, 5]', '4 回合；[4, 5, 3, 2, 1]', '3 回合；[1, 4, 3, 2, 5]'], ans: 1, exp: 'Ch12 12-8-2 與 p.25：n=5 筆資料共需 n-1 = 4 回合；第 1 回合將最大值 5 浮到最右側，成為 [4, 3, 2, 1, 5]。' },
+  { id: 41, ch: 'ch12', q: '對「n 筆資料」執行循序搜尋時，最佳情況、最差情況、平均情況的時間複雜度依序為何？', opts: ['O(1)、O(n)、O(n)', 'O(1)、O(log₂n)、O(n)', 'O(n)、O(n)、O(n²)', 'O(1)、O(1)、O(n)'], ans: 0, exp: 'Ch12 12-9 (4/4)：最佳情況第 1 筆就找到為 O(1)；最差比較 n 次為 O(n)；平均比較 (n+1)/2 次仍為 O(n)。' },
+  { id: 42, ch: 'ch12', q: '下列時間複雜度由小到大（執行速度由快到慢）的排列，何者完全正確？', opts: ['O(1) < O(n) < O(log₂n) < O(n log₂n) < O(n²)', 'O(1) < O(log₂n) < O(n) < O(n log₂n) < O(n²) < O(2ⁿ) < O(n!)', 'O(log₂n) < O(1) < O(n) < O(n²) < O(n log₂n)', 'O(1) < O(log₂n) < O(n log₂n) < O(n) < O(2ⁿ) < O(n²)'], ans: 1, exp: 'Ch12 p.15 常見時間複雜度順序：O(1) < O(log₂n) < O(n) < O(n log₂n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)。' }
+];
+
+let quizFilter = 'all';
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  const filtered = QUIZ_BANK.filter(q => {
+    if (quizFilter === 'all') return true;
+    if (quizFilter === 'wrong') {
+      const picked = appState.quizAnswers[q.id];
+      return picked !== undefined && picked !== q.ans;
+    }
+    return q.ch === quizFilter;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-light)">目前沒有符合條件的題目（太棒了，錯題已清空！）</div>`;
+  } else {
+    container.innerHTML = filtered.map(q => {
+      const picked = appState.quizAnswers[q.id];
+      const answered = picked !== undefined;
+      return `
+        <div class="quiz-item">
+          <div class="quiz-q"><span class="nav-badge" style="margin-right:8px">${q.ch.toUpperCase()} #${q.id}</span>${escapeHtml(q.q)}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, idx) => {
+              let cls = 'quiz-opt';
+              if (answered) {
+                if (idx === q.ans) cls += ' correct';
+                else if (idx === picked) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${q.id}, ${idx})">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div class="quiz-exp ${answered ? 'show' : ''}">
+            <strong>${answered ? (picked === q.ans ? '✅ 答對！' : '❌ 答錯了，正確答案為 ' + String.fromCharCode(65 + q.ans) + '。') : ''}</strong> ${escapeHtml(q.exp)}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let ansCount = 0, corCount = 0;
+  QUIZ_BANK.forEach(q => {
+    const p = appState.quizAnswers[q.id];
+    if (p !== undefined) {
+      ansCount++;
+      if (p === q.ans) corCount++;
+    }
+  });
+  document.getElementById('qAnswered').textContent = ansCount;
+  document.getElementById('qTotal').textContent = QUIZ_BANK.length;
+  document.getElementById('qCorrect').textContent = corCount;
+}
+
+function answerQuiz(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  saveState();
+  renderQuiz();
+}
+
+function resetQuiz() {
+  appState.quizAnswers = {};
+  saveState();
+  renderQuiz();
+}
+
+document.querySelectorAll('#quizFilterTabs .pill-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    quizFilter = tab.dataset.qch;
+    document.querySelectorAll('#quizFilterTabs .pill-tab').forEach(t => t.classList.toggle('active', t === tab));
+    renderQuiz();
+  });
+});
+
+// 初始化所有元件
+applyTheme();
+renderProgress();
+updateMobileNav();
+renderDiskSim();
+renderIpCheck();
+renderSortSim();
+renderQuiz();
+</script>
+</body>
+</html>
